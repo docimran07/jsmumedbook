@@ -1,0 +1,53 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Poppins", sans-serif; color: #f4f7fb;
+      background: radial-gradient(120% 70% at 50% 30%, #13305c 0%, #0a1a33 60%, #071226 100%); }
+    #hook-col { position: absolute; left: 120px; top: 288px; width: 768px; height: 960px; }
+    #hook-title { font-size: 82px; font-weight: 800; line-height: 1.04; letter-spacing: -0.02em; }
+    #hook-title .first { color: #2ee6b8; position: relative; display: inline-block; }
+    #hook-underline { position: absolute; left: 0; bottom: -6px; height: 10px; width: 100%; border-radius: 6px; background: #2ee6b8; transform-origin: left center; }
+    #hook-phone { position: absolute; left: 214px; top: 420px; width: 340px; height: 540px; border-radius: 44px; background: #050c19;
+      border: 6px solid #2a3d5c; box-shadow: 0 30px 80px rgba(0,0,0,.5), 0 0 0 2px #0e2140; }
+    #hook-screen { position: absolute; inset: 10px; border-radius: 34px; overflow: hidden; background: #0d1f3b; }
+    #hook-bar { position: absolute; left: 0; right: 0; top: 0; height: 70px; background: #0a1a33; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 22px 12px; z-index: 2; }
+    #hook-bar b { font-size: 22px; font-weight: 800; } #hook-bar b i { font-style: normal; color: #2ee6b8; }
+    #hook-bar span { font-size: 15px; color: #2ee6b8; font-weight: 700; }
+    #hook-feed { position: absolute; left: 14px; right: 14px; top: 84px; display: flex; flex-direction: column; gap: 14px; }
+    .hook-card { background: #13284a; border-radius: 18px; padding: 14px 16px; }
+    .hook-card .tag { font-size: 14px; color: #2ee6b8; font-weight: 700; letter-spacing: .04em; }
+    .hook-card .q { font-size: 18px; font-weight: 700; line-height: 1.25; margin: 6px 0 10px; }
+    .hook-card .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .hook-card .opts div { font-size: 13px; padding: 6px 8px; border-radius: 9px; background: #1b3560; color: #c9d6ea; }
+    .hook-card .opts .ok { background: rgba(46,230,184,.2); color: #2ee6b8; font-weight: 700; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-stage" style="position:absolute;inset:0">
+      <div id="hook-col">
+        <h1 id="hook-title">Clear Dentistry<br />Induction<br />on your <span class="first">FIRST<span id="hook-underline"></span></span><br />attempt</h1>
+        <div id="hook-phone">
+          <div id="hook-screen" data-layout-allow-overflow>
+            <div id="hook-bar"><b>Path<i>2</i>Pass</b><span>BCQs</span></div>
+            <div id="hook-feed">
+              <div class="hook-card"><div class="tag">PROSTHODONTICS</div><div class="q">Most common cause of denture stomatitis?</div><div class="opts"><div class="ok">Candida albicans</div><div>Trauma</div><div>Allergy</div><div>Vitamin lack</div></div></div>
+              <div class="hook-card"><div class="tag">ENDODONTICS</div><div class="q">Irrigant that dissolves organic tissue?</div><div class="opts"><div>EDTA</div><div class="ok">NaOCl</div><div>Saline</div><div>CHX</div></div></div>
+              <div class="hook-card"><div class="tag">ORAL SURGERY</div><div class="q">Most commonly impacted tooth?</div><div class="opts"><div>Max. canine</div><div class="ok">Mand. 3rd molar</div><div>Max. 3rd molar</div><div>Mand. premolar</div></div></div>
+              <div class="hook-card"><div class="tag">OPERATIVE</div><div class="q">GIC bonds to tooth structure by?</div><div class="opts"><div>Micro-tags</div><div>Hybrid layer</div><div class="ok">Chelation</div><div>Friction</div></div></div>
+              <div class="hook-card"><div class="tag">ORTHODONTICS</div><div class="q">Class II div 2 upper incisors are?</div><div class="opts"><div>Proclined</div><div class="ok">Retroclined</div><div>Spaced</div><div>Rotated</div></div></div>
+              <div class="hook-card"><div class="tag">PROSTHODONTICS</div><div class="q">Most common cause of denture stomatitis?</div><div class="opts"><div class="ok">Candida albicans</div><div>Trauma</div><div>Allergy</div><div>Vitamin lack</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Feed scrolls the whole scene: the app working, the only continuous motion
+    tl.fromTo("#hook-feed", { y: 0 }, { y: -560, duration: 4.6, ease: "none" }, 0);
+    // "first attempt": FIRST gets underlined on the word
+    tl.fromTo("#hook-underline", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "expo.out" }, 2.6);
+    // Whip out upward into the next scene
+    tl.to("#hook-stage", { y: -160, opacity: 0, filter: "blur(14px)", duration: 0.25, ease: "power3.in" }, 4.33);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

@@ -1,0 +1,49 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Poppins", sans-serif; color: #f4f7fb; background: #22101a; }
+    #sol-ground { position: absolute; inset: 0; background: radial-gradient(120% 70% at 50% 38%, #13305c 0%, #0a1a33 60%, #071226 100%); }
+    #sol-col { position: absolute; left: 120px; top: 288px; width: 768px; height: 960px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+    #sol-tooth { margin-top: 10px; }
+    #sol-mark { font-size: 150px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; margin-top: 18px; }
+    #sol-mark i { font-style: normal; color: #2ee6b8; }
+    #sol-sub { font-size: 44px; font-weight: 600; line-height: 1.2; margin-top: 24px; color: #c9d6ea; }
+    #sol-badge { margin-top: 56px; display: flex; align-items: center; gap: 16px; padding: 20px 34px; border-radius: 999px; border: 3px solid #2ee6b8; background: rgba(46,230,184,.12); font-size: 36px; font-weight: 700; }
+    #sol-badge .dot { width: 50px; height: 50px; border-radius: 50%; background: #2ee6b8; display: flex; align-items: center; justify-content: center; }
+    #sol-explain { margin-top: 56px; font-size: 52px; font-weight: 800; line-height: 1.12; }
+    #sol-explain span { display: inline-block; }
+    #sol-explain .acc { color: #2ee6b8; position: relative; }
+    #sol-uline { position: absolute; left: 0; right: 0; bottom: -4px; height: 9px; border-radius: 5px; background: #2ee6b8; transform-origin: left center; }
+  </style>
+  <div id="root" data-composition-id="solution" data-width="1080" data-height="1920">
+    <div id="sol-ground"></div>
+    <div id="sol-col">
+      <svg id="sol-tooth" width="120" height="120" viewBox="0 0 64 64" fill="none" stroke="#2ee6b8" stroke-width="3.5" stroke-linejoin="round">
+        <path d="M32 12c-4-4-14-5-18 1-4 6-2 14 1 20 2 5 2 12 4 18 1 4 6 4 7-1l2-9c1-4 7-4 8 0l2 9c1 5 6 5 7 1 2-6 2-13 4-18 3-6 5-14 1-20-4-6-14-5-18-1Z" />
+      </svg>
+      <div id="sol-mark">Path<i>2</i>Pass</div>
+      <div id="sol-sub">Dentistry Induction &amp;<br />Residency QBank</div>
+      <div id="sol-badge">
+        <div class="dot"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0a1a33" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7" /></svg></div>
+        Induction 2026 · Keys Verified
+      </div>
+      <div id="sol-explain"><span>Every</span> <span>BCQ</span> <span class="acc">explained<i id="sol-uline"></i></span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Colour flood: the problem's red ground turns to the brand's navy
+    tl.fromTo("#sol-ground", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.inOut" }, 0);
+    // "we built the Path2Pass..."
+    tl.fromTo("#sol-tooth", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(1.7)" }, 0.45);
+    tl.fromTo("#sol-mark", { scale: 0.86, opacity: 0, filter: "blur(10px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.7, ease: "expo.out" }, 0.55);
+    tl.fromTo("#sol-sub", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 2.4);
+    // "every key is examiner-verified": the badge stamps
+    tl.fromTo("#sol-badge", { scale: 1.35, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.8)" }, 5.7);
+    // "every BCQ has an explanation"
+    tl.fromTo("#sol-explain span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, stagger: 0.09, ease: "power2.out" }, 8.4);
+    tl.fromTo("#sol-uline", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "expo.out" }, 9.9);
+    // Out: blur swap
+    tl.to("#sol-col", { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power2.in" }, 11.88);
+    window.__timelines["solution"] = tl;
+  </script>
+</template>

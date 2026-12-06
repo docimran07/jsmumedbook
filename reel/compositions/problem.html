@@ -1,0 +1,53 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Poppins", sans-serif; color: #f4f7fb;
+      background: radial-gradient(120% 70% at 50% 40%, #3a1522 0%, #22101a 60%, #160a12 100%); }
+    #prob-files { position: absolute; inset: 0; }
+    .prob-file { position: absolute; width: 150px; height: 190px; border-radius: 14px; background: #f1e9ea; color: #b3263a; box-shadow: 0 18px 40px rgba(0,0,0,.5); padding: 16px 14px; opacity: .9; }
+    .prob-file b { display: inline-block; font-size: 24px; font-weight: 800; background: #e0334a; color: #fff; padding: 2px 10px; border-radius: 6px; }
+    .prob-file i { display: block; height: 10px; border-radius: 5px; background: #d8c8cb; margin-top: 14px; }
+    #prob-col { position: absolute; left: 120px; top: 288px; width: 768px; height: 960px; display: flex; flex-direction: column; justify-content: center; gap: 40px; }
+    .prob-line { font-size: 96px; font-weight: 800; line-height: 1; letter-spacing: -0.02em; text-shadow: 0 6px 30px rgba(0,0,0,.6); }
+    .prob-line .bad { color: #ff5c6c; position: relative; display: inline-block; }
+    #prob-strike { position: absolute; left: -6px; right: -6px; top: 52%; height: 10px; border-radius: 5px; background: #ff5c6c; transform-origin: left center; }
+    #prob-dim { position: absolute; inset: 0; background: rgba(22,10,18,.55); }
+  </style>
+  <div id="root" data-composition-id="problem" data-width="1080" data-height="1920">
+    <div id="prob-stage" style="position:absolute;inset:0">
+      <div id="prob-files" data-layout-ignore>
+        <div class="prob-file" style="left:40px;top:220px"><b>PDF</b><i></i><i></i><i style="width:60%"></i></div>
+        <div class="prob-file" style="left:820px;top:330px"><b>PDF</b><i></i><i style="width:70%"></i><i></i></div>
+        <div class="prob-file" style="left:600px;top:120px"><b>PDF</b><i></i><i></i><i style="width:50%"></i></div>
+        <div class="prob-file" style="left:90px;top:1180px"><b>PDF</b><i style="width:60%"></i><i></i><i></i></div>
+        <div class="prob-file" style="left:760px;top:1320px"><b>PDF</b><i></i><i></i><i style="width:40%"></i></div>
+        <div class="prob-file" style="left:420px;top:1500px"><b>PDF</b><i></i><i style="width:65%"></i><i></i></div>
+        <div class="prob-file" style="left:330px;top:40px"><b>PDF</b><i></i><i></i><i style="width:55%"></i></div>
+        <div class="prob-file" style="left:880px;top:900px"><b>PDF</b><i style="width:50%"></i><i></i><i></i></div>
+      </div>
+      <div id="prob-dim"></div>
+      <div id="prob-col">
+        <div class="prob-line" id="prob-l1">Random PDFs.</div>
+        <div class="prob-line" id="prob-l2"><span class="bad">Wrong<span id="prob-strike"></span></span> keys.</div>
+        <div class="prob-line" id="prob-l3">Wasted <span class="bad">months.</span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const rot = [-14, 10, -6, 12, -10, 7, 9, -12];
+    // Notes pile in from off-frame, then keep drifting: the clutter
+    gsap.utils.toArray("#prob-files .prob-file").forEach((el, i) => {
+      const dx = i % 2 ? 260 : -260;
+      tl.fromTo(el, { x: dx, y: -120, rotation: rot[i] * 2, opacity: 0 }, { x: 0, y: 0, rotation: rot[i], opacity: 0.9, duration: 0.7, ease: "power3.out" }, 0.1 + i * 0.12);
+      tl.to(el, { y: (i % 3 - 1) * 60, rotation: rot[i] + (i % 2 ? 6 : -6), duration: 8.5, ease: "none" }, 0.9);
+    });
+    // "random PDFs"
+    tl.fromTo("#prob-l1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 1.75);
+    // "unverified answer keys"
+    tl.fromTo("#prob-l2", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 3.8);
+    tl.fromTo("#prob-strike", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "expo.out" }, 6.0);
+    // "only after the result"
+    tl.fromTo("#prob-l3", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 7.3);
+    window.__timelines["problem"] = tl;
+  </script>
+</template>

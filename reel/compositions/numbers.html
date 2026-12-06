@@ -1,0 +1,43 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Poppins", sans-serif; color: #f4f7fb;
+      background: radial-gradient(120% 70% at 50% 35%, #13305c 0%, #0a1a33 60%, #071226 100%); }
+    #num-col { position: absolute; left: 120px; top: 288px; width: 768px; height: 960px; }
+    #num-hero { position: absolute; left: 0; top: 230px; width: 768px; text-align: center; transform-origin: 50% 0; }
+    #num-big { font-size: 210px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: #2ee6b8; }
+    #num-label { font-size: 48px; font-weight: 700; margin-top: 12px; }
+    .num-row { position: absolute; left: 0; width: 768px; height: 200px; border-radius: 28px; background: rgba(255,255,255,.06); border: 2px solid rgba(46,230,184,.35); display: flex; align-items: center; gap: 30px; padding: 0 40px; }
+    .num-row .v { font-size: 92px; font-weight: 800; letter-spacing: -0.03em; color: #2ee6b8; min-width: 330px; }
+    .num-row .t { font-size: 38px; font-weight: 700; line-height: 1.15; }
+    #num-r1 { top: 460px; } #num-r2 { top: 700px; }
+  </style>
+  <div id="root" data-composition-id="numbers" data-width="1080" data-height="1920">
+    <div id="num-col">
+      <div id="num-hero"><div id="num-big">7,700+</div><div id="num-label">BCQs with explanations</div></div>
+      <div class="num-row" id="num-r1"><div class="v" id="num-v1">5,200+</div><div class="t">Regular QBank<br />BCQs</div></div>
+      <div class="num-row" id="num-r2"><div class="v" id="num-v2">2,500+</div><div class="t">Past-Paper<br />BCQs</div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const fmt = (n) => Math.round(n).toLocaleString("en-US") + "+";
+    const count = (sel, to, at, dur) => {
+      const o = { v: 0 };
+      tl.fromTo(o, { v: 0 }, { v: to, duration: dur, ease: "expo.out", onUpdate: () => { document.querySelector(sel).textContent = fmt(o.v); } }, at);
+    };
+    // "More than 7,700 BCQs in total"
+    tl.fromTo("#num-hero", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.25);
+    count("#num-big", 7700, 0.3, 1.8);
+    tl.fromTo("#num-label", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, 1.0);
+    // The total moves up to make room for the split
+    tl.to("#num-hero", { y: -190, scale: 0.72, duration: 0.6, ease: "power3.inOut" }, 4.2);
+    // "over 5,200 regular study BCQs"
+    tl.fromTo("#num-r1", { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 4.6);
+    count("#num-v1", 5200, 4.65, 1.2);
+    // "more than 2,500 past-paper BCQs"
+    tl.fromTo("#num-r2", { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 7.8);
+    count("#num-v2", 2500, 7.85, 1.2);
+    tl.to("#num-col", { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power2.in" }, 11.38);
+    window.__timelines["numbers"] = tl;
+  </script>
+</template>
