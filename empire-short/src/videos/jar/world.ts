@@ -285,7 +285,7 @@ export class World {
     const hut = new THREE.Group();
     hut.add(box(3.2, 2.2, 2.8, lam("#ffffff", { map: plasterTex("#c8b48c", 31) }), 0, 1.1, 0), box(0.8, 1.4, 0.1, wood, 0.6, 0.7, 1.45));
     const hr = hipRoof(4.2, 3.8, 1.5, thatch, lam("#8a6a38")); hr.position.y = 2.2; hut.add(hr);
-    hut.position.set(TOP[0] - 4.2, hillY(TOP[0] - 4.2, TOP[2] - 3.6), TOP[2] - 3.6); hut.rotation.y = 0.4;
+    hut.position.set(TOP[0] - 6, hillY(TOP[0] - 6, TOP[2] - 5.2), TOP[2] - 5.2); hut.rotation.y = 0.4;
     R.add(hut);
     // ---- far mountains (west / north) ----
     const mm = lam("#ffffff", { vertexColors: true });

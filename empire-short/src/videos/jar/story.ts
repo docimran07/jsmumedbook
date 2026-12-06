@@ -189,9 +189,9 @@ export const KICKS: { f: number; amp: number }[] = [
 /** shot 13 before the cut: the camera walks beside the inventor (left of the path, he moves screen-right) */
 export const dragU = (f: number) => clamp01((f - F(46.9)) / (BEAT.live - 10 - F(46.9)));
 const dragCam = (f: number): Cam => {
-  const u = dragU(f), a = pathAt(u + 0.02), b = pathAt(u + 0.06), dx = b[0] - a[0], dz = b[2] - a[2], n = Math.hypot(dx, dz) || 1;
+  const u = Math.min(dragU(f), 0.72), a = pathAt(u + 0.02), b = pathAt(u + 0.06), dx = b[0] - a[0], dz = b[2] - a[2], n = Math.hypot(dx, dz) || 1;
   const px = -dz / n, pz = dx / n; // left of the direction of travel
-  const pos: V3 = [a[0] - px * 8.5, 0, a[2] - pz * 8.5];
+  const pos: V3 = [a[0] + px * 9.5, 0, a[2] + pz * 9.5];
   pos[1] = hillY(pos[0], pos[2]) + 2.6;
   return { pos, look: [a[0], a[1] + 1.1, a[2]], fov: 44, roll: 0.02 };
 };
