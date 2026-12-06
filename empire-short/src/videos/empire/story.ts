@@ -140,7 +140,7 @@ const CAMS: Record<number, { keys: Key[]; rate: number }> = {
   ] },
   7: { rate: 0.003, keys: [
     { f: F(39.7), cut: true, s: { pos: AF.at(10, -40, 11), look: AF.at(14, -6, 3.0), fov: 42, roll: 0.05 } },
-    { f: F(40.95), dur: 30, s: { pos: AF.at(30, -45, 6.5), look: AF.at(36.5, -39.5, 2.2), fov: 38, roll: 0 } },
+    { f: F(40.95), dur: 42, s: { pos: AF.at(30, -45, 6.5), look: AF.at(36.5, -39.5, 2.2), fov: 38, roll: 0 } },
   ] },
   8: { rate: 0.0025, keys: [{ f: F(42.83), s: { pos: hk(-8, 6, 30), look: hk(2, 3, -6), fov: 40, roll: 0.04 } }] },
   9: { rate: 0.003, keys: [{ f: F(45.62), cut: true, s: { pos: hk(-4.5, 2.6, 24.5), look: hk(2.2, 5.6, 9.5), fov: 40, roll: -0.04 } }] },

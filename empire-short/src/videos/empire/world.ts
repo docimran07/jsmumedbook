@@ -181,7 +181,9 @@ export class World {
 
   private build(): Built {
     const boards: Record<string, Board> = {};
-    for (const [k, b] of Object.entries(BOARDS)) { buildBoard(b); boards[k] = b; this.root.add(b.root); }
+    // each World (one per canvas: crossfades stack two) builds its own boards: a shared Board.root would be
+    // re-parented into the newest world and vanish from the other
+    for (const [k, b0] of Object.entries(BOARDS)) { const b = buildBoard(new Board(b0.def)); boards[k] = b; this.root.add(b.root); }
     const W = boards.world, IN = boards.india, LV = boards.levant, DU = boards.durand, AF = boards.africa;
     // ---- world ----
     const empire = new Overlay(W, EMPIRE, "#e3261c", 0.02);
