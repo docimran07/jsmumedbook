@@ -1,0 +1,224 @@
+[
+ {
+  "i": 0,
+  "a": 0.0,
+  "b": 3.547,
+  "t": "Aik inventor ne aik bronze dragon ke munh mein ball rakhi"
+ },
+ {
+  "i": 1,
+  "a": 3.85,
+  "b": 5.792,
+  "t": "aur emperor se kaha"
+ },
+ {
+  "i": 2,
+  "a": 6.005,
+  "b": 9.754,
+  "t": "Agar yeh kabhi neechay gir jaye, toh foran bhaag jana"
+ },
+ {
+  "i": 3,
+  "a": 10.036,
+  "b": 12.836,
+  "t": "Yeh sun kar poora darbaar hansi se goonj utha"
+ },
+ {
+  "i": 4,
+  "a": 13.417,
+  "b": 17.991,
+  "t": "Yeh aik giant bronze jar tha jis ke gird aath dragons liptay hue thay"
+ },
+ {
+  "i": 5,
+  "a": 18.315,
+  "b": 22.977,
+  "t": "aur har dragon ne aik bronze frog ke khulay munh ke upar ball pakri hui thi"
+ },
+ {
+  "i": 6,
+  "a": 23.502,
+  "b": 26.509,
+  "t": "Lekin emperor ke paas duniya ki sab se bari army thi"
+ },
+ {
+  "i": 7,
+  "a": 26.844,
+  "b": 29.064,
+  "t": "wo bhala aik jar se dar kar kyun bhaagta"
+ },
+ {
+  "i": 8,
+  "a": 29.575,
+  "b": 31.346,
+  "t": "Kuch hafton baad aik ball giri"
+ },
+ {
+  "i": 9,
+  "a": 31.877,
+  "b": 32.844,
+  "t": "magar kuch bhi nahi hua"
+ },
+ {
+  "i": 10,
+  "a": 33.354,
+  "b": 36.696,
+  "t": "Emperor ke cup mein halki si lehar tak nahi aayi"
+ },
+ {
+  "i": 11,
+  "a": 37.003,
+  "b": 39.09,
+  "t": "Ab sab pehle se bhi zyada hansnay lagay"
+ },
+ {
+  "i": 12,
+  "a": 39.475,
+  "b": 42.817,
+  "t": "Emperor ne usay duniya ka sab se mehanga khilona kaha"
+ },
+ {
+  "i": 13,
+  "a": 43.175,
+  "b": 46.61,
+  "t": "aur inventor ko uske jar samait shehar se bahar nikaal diya"
+ },
+ {
+  "i": 14,
+  "a": 47.098,
+  "b": 51.358,
+  "t": "Wo akela us jar ko ghasit kar shehar ke bahar aik pahari par le gaya"
+ },
+ {
+  "i": 15,
+  "a": 51.773,
+  "b": 52.812,
+  "t": "aur wahin rehnay laga"
+ },
+ {
+  "i": 16,
+  "a": 53.432,
+  "b": 55.4,
+  "t": "Phir aik raat pehli ball giri"
+ },
+ {
+  "i": 17,
+  "a": 55.715,
+  "b": 56.281,
+  "t": "phir doosri"
+ },
+ {
+  "i": 18,
+  "a": 56.519,
+  "b": 59.002,
+  "t": "aur achanak saari aath balls aik saath gir gayin"
+ },
+ {
+  "i": 19,
+  "a": 59.231,
+  "b": 60.981,
+  "t": "Wo bhaagta hua city gates par pohancha"
+ },
+ {
+  "i": 20,
+  "a": 61.179,
+  "b": 63.236,
+  "t": "aur sab ko bahar nikalnay ke liye chillanay laga"
+ },
+ {
+  "i": 21,
+  "a": 63.448,
+  "b": 65.183,
+  "t": "lekin guards ne uska mazaaq uraya"
+ },
+ {
+  "i": 22,
+  "a": 65.478,
+  "b": 67.629,
+  "t": "ke kya tumharay frogs ko phir bhook lag gayi hai"
+ },
+ {
+  "i": 23,
+  "a": 67.945,
+  "b": 70.903,
+  "t": "aur hanstay hue usay wapas pahari par bhej diya"
+ },
+ {
+  "i": 24,
+  "a": 71.396,
+  "b": 75.134,
+  "t": "Agli subah poora mahal sirf malbay ka dher ban chuka tha"
+ },
+ {
+  "i": 25,
+  "a": 75.592,
+  "b": 79.181,
+  "t": "Asal mein us jar ke andar aik bhari pendulum latka hua tha"
+ },
+ {
+  "i": 26,
+  "a": 79.469,
+  "b": 81.986,
+  "t": "jis se har dragon ki taraf aik rod jati thi"
+ },
+ {
+  "i": 27,
+  "a": 82.283,
+  "b": 85.095,
+  "t": "Halka sa jhatka lagtay hi pendulum rod se takrata"
+ },
+ {
+  "i": 28,
+  "a": 85.309,
+  "b": 87.729,
+  "t": "dragon ka jabra khulta aur ball gir jati"
+ },
+ {
+  "i": 29,
+  "a": 88.229,
+  "b": 89.891,
+  "t": "Pehli dafa jab aik ball giri thi"
+ },
+ {
+  "i": 30,
+  "a": 90.189,
+  "b": 92.66,
+  "t": "wo door se aane walay jhatkay ka signal tha"
+ },
+ {
+  "i": 31,
+  "a": 93.093,
+  "b": 96.158,
+  "t": "jisay sab ne mazaaq samajh kar ignore kar diya"
+ },
+ {
+  "i": 32,
+  "a": 96.677,
+  "b": 99.493,
+  "t": "Kabhi kabhi khamosh warnings ko nazarandaz karna sab se bhari parhta hai"
+ },
+ {
+  "i": 33,
+  "a": 99.776,
+  "b": 101.077,
+  "t": "Aisi hi sharp real world stories"
+ },
+ {
+  "i": 34,
+  "a": 101.712,
+  "b": 103.771,
+  "t": "aur agar aap medical field mein hain"
+ },
+ {
+  "i": 35,
+  "a": 103.959,
+  "b": 109.78,
+  "t": "toh ef see pee es pee jee induction aur house jobs ki authentic guidance ke liye"
+ },
+ {
+  "i": 36,
+  "a": 109.968,
+  "b": 112.514,
+  "t": "imran a arain ko abhi follow karein"
+ }
+]

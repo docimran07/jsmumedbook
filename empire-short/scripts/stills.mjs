@@ -9,7 +9,7 @@ const browserExecutable = "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome"
 const chromiumOptions = { gl: "angle" };
 const inputProps = JSON.parse(props);
 const serveUrl = await bundle({ entryPoint: path.resolve(process.env.ENTRY || "src/index.ts"), publicDir: path.resolve("public") });
-const composition = await selectComposition({ serveUrl, id: "EmpireShort", browserExecutable, chromiumOptions, inputProps });
+const composition = await selectComposition({ serveUrl, id: process.env.COMP || "EmpireShort", browserExecutable, chromiumOptions, inputProps });
 const onBrowserLog = (l) => { if (!/Clock|memory/.test(l.text)) console.log(`[${l.type}]`, l.text.slice(0, 400)); };
 for (const f of frames.split(",").map(Number)) {
   const t0 = Date.now();

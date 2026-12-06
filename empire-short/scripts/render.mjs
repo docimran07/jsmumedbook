@@ -6,7 +6,7 @@ const [out, range, scale = "1", conc = "2"] = process.argv.slice(2);
 const browserExecutable = "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome";
 const chromiumOptions = { gl: "angle" };
 const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts"), publicDir: path.resolve("public") });
-const composition = await selectComposition({ serveUrl, id: "EmpireShort", browserExecutable, chromiumOptions });
+const composition = await selectComposition({ serveUrl, id: process.env.COMP || "EmpireShort", browserExecutable, chromiumOptions });
 const frameRange = range && range !== "all" ? range.split("-").map(Number) : null;
 const t0 = Date.now();
 let last = 0;
