@@ -55,16 +55,18 @@
       data-width="1080"
       data-height="1920"
     >
+      <!-- 3D world, rendered separately from reel-3d/ -->
+      <video id="world" class="clip" src="assets/world.mp4" muted playsinline data-start="0" data-duration="92.6" data-track-index="0" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:0"></video>
       <!-- Scenes: one lane, back to back, each timed to the voiceover sentence it shows -->
-      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="4.6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
-      <div id="grad" data-composition-id="grad" data-composition-src="compositions/grad.html" data-start="4.6" data-duration="9" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
-      <div id="problem" data-composition-id="problem" data-composition-src="compositions/problem.html" data-start="13.6" data-duration="9.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
-      <div id="solution" data-composition-id="solution" data-composition-src="compositions/solution.html" data-start="23.1" data-duration="12.1" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
-      <div id="numbers" data-composition-id="numbers" data-composition-src="compositions/numbers.html" data-start="35.2" data-duration="11.6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
-      <div id="subjects" data-composition-id="subjects" data-composition-src="compositions/subjects.html" data-start="46.8" data-duration="10.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
-      <div id="papers" data-composition-id="papers" data-composition-src="compositions/papers.html" data-start="57.3" data-duration="9.4" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
-      <div id="pricing" data-composition-id="pricing" data-composition-src="compositions/pricing.html" data-start="66.7" data-duration="9" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
-      <div id="cta" data-composition-id="cta" data-composition-src="compositions/cta.html" data-start="75.7" data-duration="16.9" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="4.6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="grad" data-composition-id="grad" data-composition-src="compositions/grad.html" data-start="4.6" data-duration="9" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="problem" data-composition-id="problem" data-composition-src="compositions/problem.html" data-start="13.6" data-duration="9.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="solution" data-composition-id="solution" data-composition-src="compositions/solution.html" data-start="23.1" data-duration="12.1" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="numbers" data-composition-id="numbers" data-composition-src="compositions/numbers.html" data-start="35.2" data-duration="11.6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="subjects" data-composition-id="subjects" data-composition-src="compositions/subjects.html" data-start="46.8" data-duration="10.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="papers" data-composition-id="papers" data-composition-src="compositions/papers.html" data-start="57.3" data-duration="9.4" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="pricing" data-composition-id="pricing" data-composition-src="compositions/pricing.html" data-start="66.7" data-duration="9" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="cta" data-composition-id="cta" data-composition-src="compositions/cta.html" data-start="75.7" data-duration="16.9" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
 
       <!-- Voice -->
       <audio id="voice" class="clip" src="assets/voice.mp3" data-start="0" data-duration="91.32" data-track-index="3" data-volume="1"></audio>

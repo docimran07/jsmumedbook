@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<!-- 3D background layer for the Path2Pass reel. Rendered on its own to reel/assets/world.mp4,
+     because WebGL inside the main project's sub-compositions stalls capture on software GL. -->
+<style>* { margin: 0; padding: 0; box-sizing: border-box; } html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0a1a33; } 
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #w-bg { position: absolute; inset: 0; background: radial-gradient(120% 65% at 50% 32%, #16386a 0%, #0a1a33 55%, #050d1d 100%); }
+    #w-red { position: absolute; inset: 0; background: radial-gradient(120% 65% at 50% 40%, #4a1626 0%, #250d17 55%, #12060c 100%); opacity: 0; }
+    #w-canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #w-vignette { position: absolute; inset: 0; background: radial-gradient(130% 80% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%); }
+  </style>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/three.min.js"></script>
+<script src="assets/vendor/RoomEnvironment.js"></script>
+</head>
+<body>
+  <div id="root" data-composition-id="world" data-start="0" data-duration="92.6" data-width="1080" data-height="1920" data-layout-ignore>
+    <div id="w-bg"></div>
+    <div id="w-red"></div>
+    <canvas id="w-canvas" width="1080" height="1920"></canvas>
+    <div id="w-vignette"></div>
+  </div>
+  <script>
+window.__timelines = window.__timelines || {};
+    (function () {
+      const W = 1080, H = 1920, DUR = 92.6;
+      const T = window.THREE;
+
+      // ---------- deterministic helpers ----------
+      function hash(i, s) { let h = Math.imul(i | 0, 0x27d4eb2d) ^ Math.imul(s | 0, 0x165667b1); h = Math.imul(h ^ (h >>> 15), 0x2545f491); h ^= h >>> 13; return (h >>> 0) / 4294967296; }
+      const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+      const prog = (t, a, b) => clamp((t - a) / (b - a));
+      const expoOut = gsap.parseEase("expo.out"), p3in = gsap.parseEase("power3.in"), p2io = gsap.parseEase("power2.inOut"), backOut = gsap.parseEase("back.out(1.6)");
+      const lerp = (a, b, k) => a + (b - a) * k;
+      // window [a,b] with fade in/out lengths
+      const win = (t, a, b, fi = 0.4, fo = 0.4) => Math.min(prog(t, a, a + fi), 1 - prog(t, b - fo, b));
+
+      // ---------- renderer ----------
+      const canvas = document.getElementById("w-canvas");
+      const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1);
+      renderer.setSize(W, H, false);
+      renderer.setClearColor(0x000000, 0);
+      renderer.outputEncoding = T.sRGBEncoding;
+      renderer.toneMapping = T.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.05;
+
+      const scene = new T.Scene();
+      const pmrem = new T.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new T.RoomEnvironment(), 0.04).texture;
+
+      const camera = new T.PerspectiveCamera(50, W / H, 0.1, 200);
+      camera.position.set(0, 0, 10);
+      // screen px -> world units on the z=0 plane
+      const VIS_H = 2 * 10 * Math.tan(T.MathUtils.degToRad(25)), VIS_W = VIS_H * (W / H);
+      const sx = (px) => (px / W - 0.5) * VIS_W, sy = (py) => (0.5 - py / H) * VIS_H;
+
+      scene.add(new T.HemisphereLight(0x9fc4ff, 0x081020, 0.5));
+      const key = new T.DirectionalLight(0xfff1dc, 1.6); key.position.set(4, 6, 8); scene.add(key);
+      const rim = new T.PointLight(0x2ee6b8, 5.0, 30); rim.position.set(-4, 2, -3); scene.add(rim);
+      const rim2 = new T.PointLight(0x4a8dff, 2.0, 30); rim2.position.set(5, -3, -2); scene.add(rim2);
+
+      // ---------- particles: speed is a piecewise function, its integral is the travel ----------
+      const N = 1400;
+      const pGeo = new T.BufferGeometry();
+      const base = new Float32Array(N * 3), pos = new Float32Array(N * 3);
+      for (let i = 0; i < N; i++) { base[i * 3] = (hash(i, 1) - 0.5) * 18; base[i * 3 + 1] = (hash(i, 2) - 0.5) * 30; base[i * 3 + 2] = -40 + hash(i, 3) * 48; }
+      pGeo.setAttribute("position", new T.BufferAttribute(pos, 3));
+      const dotTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 64; const g = c.getContext("2d"); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.3, "rgba(170,255,235,.8)"); gr.addColorStop(1, "rgba(46,230,184,0)"); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new T.CanvasTexture(c); })();
+      const pMat = new T.PointsMaterial({ size: 0.12, map: dotTex, transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: 0.85 });
+      const points = new T.Points(pGeo, pMat); scene.add(points);
+      const sGeo = new T.BufferGeometry(), sPos = new Float32Array(N * 6);
+      sGeo.setAttribute("position", new T.BufferAttribute(sPos, 3));
+      const sMat = new T.LineBasicMaterial({ color: 0x9ffff0, transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false });
+      const streaks = new T.LineSegments(sGeo, sMat); scene.add(streaks);
+      // [time, speed] knots; speed is linear between knots, travel = exact integral
+      const SPEED = [[0, 1.2], [4.4, 1.2], [4.6, 9], [5.0, 1.0], [13.4, 1.0], [13.6, 8], [14.0, 0.6], [23.0, 0.6], [23.2, 14], [23.8, 1.0], [35.0, 1.0], [35.3, 26], [37.6, 3], [38.5, 1.2], [57.2, 1.2], [57.5, 10], [66.4, 10], [66.8, 1.2], [75.5, 1.2], [75.8, 9], [76.4, 0.8], [93, 0.8]];
+      const travel = (t) => { let d = 0; for (let i = 0; i < SPEED.length - 1; i++) { const [t0, v0] = SPEED[i], [t1, v1] = SPEED[i + 1]; if (t <= t0) break; const e = Math.min(t, t1), k = (e - t0) / (t1 - t0); d += (e - t0) * (v0 + lerp(v0, v1, k)) / 2; } return d; };
+
+      // ---------- grid floor ----------
+      const grid = new T.GridHelper(60, 40, 0x2ee6b8, 0x2ee6b8);
+      grid.material.transparent = true; grid.material.opacity = 0.14; grid.material.depthWrite = false;
+      grid.position.y = -3.3; scene.add(grid);
+
+      // ---------- tooth (procedural molar) ----------
+      const enamel = new T.MeshPhysicalMaterial({ color: 0xf2f8ff, roughness: 0.32, metalness: 0.0, clearcoat: 1, clearcoatRoughness: 0.15, envMapIntensity: 0.9, sheen: 0.4, sheenColor: new T.Color(0x9fffe6) });
+      const tooth = new T.Group();
+      // One smooth surface: a deformed sphere with a cusped crown, a waisted neck and two joined roots
+      const toothGeo = new T.SphereGeometry(1, 160, 120);
+      const cp = toothGeo.attributes.position, v = new T.Vector3();
+      const cusps = [[0.42, 0.38], [-0.42, 0.38], [0.42, -0.38], [-0.42, -0.38]];
+      for (let i = 0; i < cp.count; i++) {
+        v.fromBufferAttribute(cp, i);
+        let { x, y, z } = v, nx = x, ny, nz = z;
+        if (y >= 0) {
+          let bump = 0; for (const [cx, cz] of cusps) { const d2 = (x - cx) ** 2 + (z - cz) ** 2; bump += 0.16 * Math.exp(-d2 * 9); }
+          const groove = 0.07 * Math.exp(-x * x * 60) * (1 - Math.exp(-z * z * 4)) + 0.07 * Math.exp(-z * z * 60) * (1 - Math.exp(-x * x * 4));
+          ny = y * 0.55 + (bump - groove) * y * y + 0.05;
+          nx = x * 1.08; nz = z * 1.0;
+        } else {
+          const f = -y;
+          if (f < 0.4) { const k = 1 - 0.2 * (f / 0.4) ** 1.5; nx = x * 1.08 * k; nz = z * k; ny = -f * 0.6 + 0.05; }
+          else {
+            const g = (f - 0.4) / 0.6, k = 0.864 * (1 - 0.5 * g);
+            const side = Math.tanh(x * 7);
+            nx = x * k + side * 0.4 * Math.pow(g, 0.7);
+            nz = z * k;
+            ny = -0.19 - g * 1.55 + (1 - Math.abs(side)) * Math.pow(g, 0.9) * 1.25;
+          }
+        }
+        cp.setXYZ(i, nx, ny, nz);
+      }
+      toothGeo.computeVertexNormals();
+      const toothMesh = new T.Mesh(toothGeo, enamel);
+      toothMesh.position.y = 0.45;
+      tooth.add(toothMesh);
+      tooth.scale.setScalar(1.05);
+      scene.add(tooth);
+
+      // orbit rings with glowing beads
+      const ringGroup = new T.Group(); scene.add(ringGroup);
+      const ringMats = [];
+      [[1.75, 0.3, 0.2], [2.05, -0.45, 1.3]].forEach(([r, tiltX, tiltZ], i) => {
+        const m = new T.MeshBasicMaterial({ color: i === 1 ? 0x4a8dff : 0x2ee6b8, transparent: true, opacity: 0.55, blending: T.AdditiveBlending, depthWrite: false });
+        ringMats.push(m);
+        const ring = new T.Mesh(new T.TorusGeometry(r, 0.012, 8, 160), m);
+        ring.rotation.set(Math.PI / 2 + tiltX, 0, tiltZ);
+        const bead = new T.Sprite(new T.SpriteMaterial({ map: dotTex, color: 0xffffff, transparent: true, blending: T.AdditiveBlending, depthWrite: false }));
+        bead.scale.setScalar(0.45); ring.add(bead); ring.userData = { bead, r, speed: 0.6 + i * 0.25, phase: i * 2.1 };
+        ringMats.push(bead.material);
+        ringGroup.add(ring);
+      });
+
+      // ---------- tumbling PDF sheets (problem) ----------
+      const pdfTex = (() => { const c = document.createElement("canvas"); c.width = 256; c.height = 330; const g = c.getContext("2d");
+        g.fillStyle = "#f3ecee"; g.beginPath(); g.roundRect(0, 0, 256, 330, 18); g.fill();
+        g.fillStyle = "#e0334a"; g.beginPath(); g.roundRect(22, 24, 96, 44, 8); g.fill();
+        g.fillStyle = "#fff"; g.font = "800 30px Poppins, sans-serif"; g.fillText("PDF", 38, 57);
+        g.fillStyle = "#d5c4c8"; for (let i = 0; i < 6; i++) { g.beginPath(); g.roundRect(22, 98 + i * 34, i % 2 ? 150 : 210, 14, 7); g.fill(); }
+        g.strokeStyle = "#e0334a"; g.lineWidth = 10; g.beginPath(); g.moveTo(150, 250); g.lineTo(215, 310); g.moveTo(215, 250); g.lineTo(150, 310); g.stroke();
+        const tx = new T.CanvasTexture(c); tx.encoding = T.sRGBEncoding; return tx; })();
+      const pdfs = [];
+      const pdfMat = new T.MeshStandardMaterial({ map: pdfTex, roughness: 0.6, side: T.DoubleSide, transparent: true });
+      for (let i = 0; i < 16; i++) {
+        const m = new T.Mesh(new T.PlaneGeometry(1.25, 1.6), pdfMat);
+        m.userData = { x: (hash(i, 11) - 0.5) * 9, y: (hash(i, 12) - 0.5) * 14, z: -12 + hash(i, 13) * 10, rx: hash(i, 14) * 6, ry: hash(i, 15) * 6, sp: 0.4 + hash(i, 16) * 0.8 };
+        scene.add(m); pdfs.push(m);
+      }
+
+      // ---------- tunnel of frames (past papers) ----------
+      const tunnel = new T.Group(); scene.add(tunnel);
+      const frameMat = new T.MeshBasicMaterial({ color: 0x2ee6b8, transparent: true, opacity: 0.5, blending: T.AdditiveBlending, depthWrite: false });
+      const frameShape = new T.Shape(); frameShape.moveTo(-4, -7); frameShape.lineTo(4, -7); frameShape.lineTo(4, 7); frameShape.lineTo(-4, 7); frameShape.lineTo(-4, -7);
+      const hole = new T.Path(); hole.moveTo(-3.93, -6.93); hole.lineTo(-3.93, 6.93); hole.lineTo(3.93, 6.93); hole.lineTo(3.93, -6.93); hole.lineTo(-3.93, -6.93); frameShape.holes.push(hole);
+      const frameGeo = new T.ShapeGeometry(frameShape);
+      const FRAMES = 14, GAP = 4;
+      for (let i = 0; i < FRAMES; i++) tunnel.add(new T.Mesh(frameGeo, frameMat));
+
+      // ---------- scene states ----------
+      function draw(t) {
+        // particles: travel along +z, wrap in depth
+        const d = travel(t);
+        for (let i = 0; i < N; i++) {
+          let z = base[i * 3 + 2] + d; z = ((z + 40) % 48 + 48) % 48 - 40;
+          pos[i * 3] = base[i * 3]; pos[i * 3 + 1] = base[i * 3 + 1] + Math.sin(t * 0.3 + i) * 0.08; pos[i * 3 + 2] = z;
+        }
+        pGeo.attributes.position.needsUpdate = true;
+        const spd = (() => { for (let i = 0; i < SPEED.length - 1; i++) { const [t0, v0] = SPEED[i], [t1, v1] = SPEED[i + 1]; if (t >= t0 && t < t1) return lerp(v0, v1, (t - t0) / (t1 - t0)); } return 1; })();
+        const len = Math.min(6, spd * 0.12);
+        for (let i = 0; i < N; i++) { sPos[i * 6] = pos[i * 3]; sPos[i * 6 + 1] = pos[i * 3 + 1]; sPos[i * 6 + 2] = pos[i * 3 + 2]; sPos[i * 6 + 3] = pos[i * 3]; sPos[i * 6 + 4] = pos[i * 3 + 1]; sPos[i * 6 + 5] = pos[i * 3 + 2] - len; }
+        sGeo.attributes.position.needsUpdate = true;
+        sMat.opacity = clamp((spd - 3) / 10) * 0.7;
+        const warp = clamp((SPEED.find((k, i) => SPEED[i + 1] && t >= k[0] && t < SPEED[i + 1][0]) || [0, 1])[1] / 26);
+        pMat.size = 0.12 + warp * 0.12;
+        const inProblem = win(t, 13.6, 23.4, 0.3, 0.4);
+        pMat.color.setRGB(lerp(1, 1, inProblem), lerp(1, 0.55, inProblem), lerp(1, 0.6, inProblem));
+
+        // grid: scroll with travel, hidden in the problem
+        grid.position.z = (d % 1.5);
+        grid.material.opacity = 0.2 * (1 - inProblem);
+
+        // gentle camera sway; a slow roll in the problem
+        camera.position.x = Math.sin(t * 0.21) * 0.25;
+        camera.position.y = Math.cos(t * 0.17) * 0.2;
+        camera.rotation.z = inProblem * Math.sin(t * 0.6) * 0.04;
+        camera.lookAt(0, 0, 0);
+
+        // tooth: solution (dive in, fly out through camera), subjects (centre of ring), CTA (top)
+        let vis = 0, tx = 0, ty = 0, tz = 0, sc = 1;
+        if (t >= 23.2 && t < 35.3) {
+          const k = expoOut(prog(t, 23.25, 24.4)), out = p3in(prog(t, 34.9, 35.25));
+          vis = 1; tx = sx(504); ty = sy(500); tz = lerp(-45, 0, k) + out * 9.5; sc = 0.95;
+        } else if (t >= 46.9 && t < 57.3) {
+          const k = backOut(prog(t, 46.9, 47.6)), out = p3in(prog(t, 57.0, 57.3));
+          vis = 1; tx = sx(504); ty = sy(820); tz = -1.5 - out * 30; sc = 0.85 * k;
+        } else if (t >= 75.75) {
+          const k = expoOut(prog(t, 75.8, 76.8));
+          vis = 1; tx = sx(504); ty = sy(450); tz = lerp(-30, -0.5, k); sc = 0.7;
+        }
+        tooth.visible = vis > 0;
+        tooth.position.set(tx, ty, tz);
+        tooth.scale.setScalar(Math.max(0.001, sc));
+        tooth.rotation.set(0.35 + Math.sin(t * 0.7) * 0.08, t * 0.9, Math.sin(t * 0.5) * 0.06);
+        ringGroup.visible = tooth.visible;
+        ringGroup.position.copy(tooth.position); ringGroup.scale.setScalar(Math.max(0.001, sc));
+        const ringA = (t < 35.3 ? prog(t, 23.9, 24.5) : t < 57.3 ? prog(t, 47.3, 47.9) : prog(t, 76.2, 76.8));
+        ringGroup.children.forEach((ring, i) => {
+          const u = ring.userData; const a = t * u.speed + u.phase;
+          u.bead.position.set(Math.cos(a) * u.r, Math.sin(a) * u.r, 0);
+          ring.material.opacity = 0.5 * ringA;
+          u.bead.material.opacity = ringA;
+        });
+        rim.intensity = 3 + Math.sin(t * 1.3) * 0.6;
+
+        // PDFs tumble in the problem
+        pdfs.forEach((m, i) => {
+          const u = m.userData, k = expoOut(prog(t, 13.7 + i * 0.06, 14.6 + i * 0.06));
+          m.visible = inProblem > 0.001;
+          m.position.set(u.x * lerp(2.2, 1, k), u.y * lerp(1.6, 1, k), u.z + (t - 13.6) * 0.35);
+          m.rotation.set(u.rx + t * u.sp, u.ry + t * u.sp * 0.7, t * 0.2);
+          pdfMat.opacity = inProblem * 0.9;
+        });
+
+        // tunnel flythrough in the past papers
+        const inTunnel = win(t, 57.2, 66.8, 0.4, 0.35);
+        tunnel.visible = inTunnel > 0.001;
+        frameMat.opacity = 0.45 * inTunnel;
+        const td = travel(t) * 1.2;
+        tunnel.children.forEach((f, i) => { let z = -i * GAP + (td % GAP); f.position.set(0, 0, z - 2); f.rotation.z = (i % 2 ? 1 : -1) * 0.04 + Math.sin(t * 0.4) * 0.05; });
+
+        renderer.render(scene, camera);
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      // backgrounds: the problem's red ground comes in on the whip and floods back to navy
+      tl.fromTo("#w-red", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 13.55);
+      tl.to("#w-red", { opacity: 0, duration: 0.4, ease: "power2.inOut" }, 23.1);
+      // repaint from a property setter: seek() writes tweened values even when events are suppressed
+      const driver = { _t: 0 };
+      Object.defineProperty(driver, "t", { get() { return this._t; }, set(val) { this._t = val; draw(val); } });
+      tl.fromTo(driver, { t: 0 }, { t: DUR, duration: DUR, ease: "none" }, 0);
+      window.__timelines["world"] = tl;
+      draw(0);
+    })();
+  </script>
+</body>
+</html>

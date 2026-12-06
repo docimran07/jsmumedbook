@@ -1,55 +1,66 @@
 <template>
   <style>
-    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Poppins", sans-serif; color: #f4f7fb;
-      background: radial-gradient(120% 70% at 50% 35%, #13305c 0%, #0a1a33 60%, #071226 100%); }
-    #grad-col { position: absolute; left: 120px; top: 288px; width: 768px; height: 960px; }
-    #grad-icon { position: absolute; left: 0; top: 0; width: 150px; height: 150px; border-radius: 50%; background: rgba(46,230,184,.14); border: 3px solid #2ee6b8; display: flex; align-items: center; justify-content: center; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Poppins", sans-serif; color: #f4f7fb; background: transparent; }
+    #grad-col { position: absolute; left: 120px; top: 288px; width: 768px; height: 960px; perspective: 1200px; }
+    #grad-icon { position: absolute; left: 0; top: 0; width: 150px; height: 150px; border-radius: 50%; background: rgba(46,230,184,.14); border: 3px solid #2ee6b8; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 50px rgba(46,230,184,.35); }
+    #grad-ring { position: absolute; left: -20px; top: -20px; width: 190px; height: 190px; border-radius: 50%; border: 2px solid #2ee6b8; }
     #grad-title { position: absolute; left: 0; top: 190px; width: 768px; font-size: 84px; font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; }
-    #grad-title span { display: inline-block; }
+    #grad-title .w { display: inline-block; white-space: nowrap; }
+    #grad-title .c { display: inline-block; transform-origin: 50% 100%; }
     #grad-title .acc { color: #2ee6b8; }
     #grad-sub { position: absolute; left: 0; top: 400px; width: 768px; font-size: 44px; font-weight: 600; line-height: 1.2; }
     #grad-sub span { display: inline-block; }
-    #grad-papers { position: absolute; left: 0; top: 560px; width: 768px; height: 380px; }
-    .grad-paper { position: absolute; top: 20px; width: 236px; height: 320px; border-radius: 20px; background: #f4f7fb; color: #0a1a33; padding: 26px 22px; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+    #grad-papers { position: absolute; left: 0; top: 560px; width: 768px; height: 380px; transform-style: preserve-3d; }
+    .grad-paper { position: absolute; top: 20px; width: 236px; height: 320px; border-radius: 20px; background: #f4f7fb; color: #0a1a33; padding: 26px 22px; box-shadow: 0 30px 70px rgba(0,0,0,.5); overflow: hidden; }
     .grad-paper .k { font-size: 28px; font-weight: 700; color: #5a6f8f; letter-spacing: .08em; }
     .grad-paper .n { font-size: 50px; font-weight: 800; margin: 6px 0 18px; }
     .grad-paper .ln { height: 12px; border-radius: 6px; background: #d5deeb; margin-bottom: 14px; }
     .grad-paper .ln.s { width: 62%; }
+    .grad-paper .scan { position: absolute; left: 0; right: 0; top: 0; height: 60px; background: linear-gradient(180deg, rgba(46,230,184,0) 0%, rgba(46,230,184,.55) 70%, #2ee6b8 100%); }
+    .grad-paper .ok { position: absolute; right: 18px; bottom: 18px; width: 64px; height: 64px; border-radius: 50%; background: #2ee6b8; display: flex; align-items: center; justify-content: center; }
     #grad-p1 { left: 0; } #grad-p2 { left: 266px; } #grad-p3 { left: 532px; }
   </style>
   <div id="root" data-composition-id="grad" data-width="1080" data-height="1920">
     <div id="grad-stage" style="position:absolute;inset:0">
       <div id="grad-col">
+        <div id="grad-ring"></div>
         <div id="grad-icon">
           <svg width="92" height="92" viewBox="0 0 64 64" fill="none" stroke="#2ee6b8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
             <path d="M4 24 32 12l28 12-28 12L4 24Z" /><path d="M16 30v12c0 4 8 8 16 8s16-4 16-8V30" /><path d="M58 25v14" />
           </svg>
         </div>
-        <h2 id="grad-title"><span>Fresh</span> <span class="acc">BDS</span> <span>graduate</span></h2>
+        <h2 id="grad-title"><span class="w">Fresh</span> <span class="w acc">BDS</span> <span class="w">graduate</span></h2>
         <p id="grad-sub"><span>studied</span> <span>the</span> <span>actual</span> <span>past</span> <span>papers</span></p>
-        <div id="grad-papers">
-          <div class="grad-paper" id="grad-p1"><div class="k">PAPER</div><div class="n">DUHS</div><div class="ln"></div><div class="ln"></div><div class="ln s"></div><div class="ln"></div><div class="ln s"></div></div>
-          <div class="grad-paper" id="grad-p2"><div class="k">PAPER</div><div class="n">JSMU</div><div class="ln"></div><div class="ln s"></div><div class="ln"></div><div class="ln"></div><div class="ln s"></div></div>
-          <div class="grad-paper" id="grad-p3"><div class="k">PAPER</div><div class="n">LCMD</div><div class="ln"></div><div class="ln"></div><div class="ln s"></div><div class="ln s"></div><div class="ln"></div></div>
+        <div id="grad-papers" data-layout-allow-overlap>
+          <div class="grad-paper" id="grad-p1"><div class="k">PAPER</div><div class="n">DUHS</div><div class="ln"></div><div class="ln"></div><div class="ln s"></div><div class="ln"></div><div class="ln s"></div><div class="scan"></div><div class="ok"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0a1a33" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7" /></svg></div></div>
+          <div class="grad-paper" id="grad-p2"><div class="k">PAPER</div><div class="n">JSMU</div><div class="ln"></div><div class="ln s"></div><div class="ln"></div><div class="ln"></div><div class="ln s"></div><div class="scan"></div><div class="ok"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0a1a33" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7" /></svg></div></div>
+          <div class="grad-paper" id="grad-p3"><div class="k">PAPER</div><div class="n">LCMD</div><div class="ln"></div><div class="ln"></div><div class="ln s"></div><div class="ln s"></div><div class="ln"></div><div class="scan"></div><div class="ok"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0a1a33" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7" /></svg></div></div>
         </div>
       </div>
     </div>
   </div>
   <script>
+    // split the title into letters for a 3D flip-up
+    document.querySelectorAll("#grad-title .w").forEach((w) => { w.innerHTML = [...w.textContent].map((c) => `<span class="c">${c}</span>`).join(""); });
     const tl = gsap.timeline({ paused: true });
-    // Arrives from below, matching the hook's upward whip
-    tl.fromTo("#grad-stage", { y: 160, filter: "blur(14px)" }, { y: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 0);
-    tl.fromTo("#grad-icon", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(1.6)" }, 0.15);
-    // "Picture a fresh BDS graduate": per word, blur to sharp
-    tl.fromTo("#grad-title span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, stagger: 0.09, ease: "power2.out" }, 0.45);
+    // Arrives out of the zoom: everything settles from slightly large and blurred
+    tl.fromTo("#grad-stage", { scale: 0.75, filter: "blur(14px)", opacity: 0 }, { scale: 1, filter: "blur(0px)", opacity: 1, duration: 0.5, ease: "expo.out" }, 0);
+    // Cap flips in 3D, a ring ripples out once
+    tl.fromTo("#grad-icon", { rotationY: -180, scale: 0.6, opacity: 0 }, { rotationY: 0, scale: 1, opacity: 1, duration: 0.8, ease: "back.out(1.4)" }, 0.15);
+    tl.fromTo("#grad-ring", { scale: 0.8, opacity: 0.9 }, { scale: 1.6, opacity: 0, duration: 0.9, ease: "power2.out" }, 0.55);
+    // "Picture a fresh BDS graduate": letters flip up
+    tl.fromTo("#grad-title .c", { rotationX: -95, opacity: 0, y: 30 }, { rotationX: 0, opacity: 1, y: 0, duration: 0.5, stagger: 0.03, ease: "back.out(1.6)" }, 0.4);
     // "who studied the actual past papers": grey to ink, word by word
     tl.fromTo("#grad-sub span", { opacity: 0, color: "#4f6382" }, { opacity: 1, color: "#f4f7fb", duration: 0.2, stagger: 0.1, ease: "power1.out" }, 3.2);
-    // "from DUHS, JSMU and LCMD": one paper per name
+    // "from DUHS, JSMU and LCMD": papers fly out of depth, get scanned and checked
     ["#grad-p1", "#grad-p2", "#grad-p3"].forEach((id, i) => {
-      tl.fromTo(id, { y: 120, rotation: [-8, 4, 9][i], opacity: 0 }, { y: 0, rotation: [-4, 0, 4][i], opacity: 1, duration: 0.55, ease: "back.out(1.4)" }, 5.6 + i * 0.8);
+      const t = 5.6 + i * 0.8;
+      tl.fromTo(id, { z: -900, rotationX: 50, rotationY: [-30, 0, 30][i], rotation: [-14, 6, 16][i], opacity: 0 }, { z: 0, rotationX: 0, rotationY: [12, 0, -12][i], rotation: [-4, 0, 4][i], opacity: 1, duration: 0.7, ease: "expo.out" }, t);
+      tl.fromTo(`${id} .scan`, { y: -60, opacity: 1 }, { y: 330, opacity: 0.2, duration: 0.55, ease: "power1.inOut" }, t + 0.55);
+      tl.fromTo(`${id} .ok`, { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2)" }, t + 1.0);
     });
-    // Blur swap out
-    tl.to("#grad-stage", { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power2.in" }, 8.78);
+    // Zoom through the middle paper into the problem
+    tl.to("#grad-stage", { scale: 2.2, opacity: 0, filter: "blur(18px)", transformOrigin: "504px 1050px", duration: 0.3, ease: "power3.in" }, 8.68);
     window.__timelines["grad"] = tl;
   </script>
 </template>
