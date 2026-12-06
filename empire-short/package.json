@@ -1,0 +1,32 @@
+{
+  "name": "empire-short",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "tsc": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/luckiest-guy": "^5.3.1",
+    "@fontsource/nunito": "^5.3.1",
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/postprocessing": "^3.2.2",
+    "@remotion/bundler": "^4.0.548",
+    "@remotion/cli": "^4.0.548",
+    "@remotion/renderer": "^4.0.548",
+    "@remotion/three": "^4.0.548",
+    "@types/d3-geo": "^3.1.1",
+    "@types/react": "^19.3.3",
+    "@types/three": "^0.187.0",
+    "@types/topojson-client": "^3.1.5",
+    "d3-geo": "^3.1.2",
+    "postprocessing": "^6.39.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.548",
+    "three": "^0.187.0",
+    "topojson-client": "^3.1.0",
+    "typescript": "^7.0.2",
+    "world-atlas": "^2.0.2"
+  }
+}

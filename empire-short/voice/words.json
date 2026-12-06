@@ -1,0 +1,672 @@
+[
+{
+"word": "One",
+"start": 0.18,
+"end": 0.725
+},
+{
+"word": "empire",
+"start": 0.725,
+"end": 1.27
+},
+{
+"word": "Five",
+"start": 1.52,
+"end": 1.992
+},
+{
+"word": "conflicts",
+"start": 1.992,
+"end": 2.76
+},
+{
+"word": "All",
+"start": 3.21,
+"end": 3.448
+},
+{
+"word": "still",
+"start": 3.448,
+"end": 3.687
+},
+{
+"word": "in",
+"start": 3.687,
+"end": 3.925
+},
+{
+"word": "the",
+"start": 3.925,
+"end": 4.164
+},
+{
+"word": "news",
+"start": 4.164,
+"end": 4.402
+},
+{
+"word": "today",
+"start": 4.402,
+"end": 4.79
+},
+{
+"word": "Kashmir",
+"start": 5.49,
+"end": 6.06
+},
+{
+"word": "In",
+"start": 6.48,
+"end": 6.711
+},
+{
+"word": "1947",
+"start": 6.711,
+"end": 7.664
+},
+{
+"word": "a",
+"start": 7.664,
+"end": 7.895
+},
+{
+"word": "British",
+"start": 7.895,
+"end": 8.27
+},
+{
+"word": "lawyer",
+"start": 8.27,
+"end": 8.645
+},
+{
+"word": "who",
+"start": 8.645,
+"end": 8.876
+},
+{
+"word": "had",
+"start": 8.876,
+"end": 9.107
+},
+{
+"word": "never",
+"start": 9.107,
+"end": 9.482
+},
+{
+"word": "been",
+"start": 9.482,
+"end": 9.713
+},
+{
+"word": "to",
+"start": 9.713,
+"end": 9.944
+},
+{
+"word": "India",
+"start": 9.944,
+"end": 10.319
+},
+{
+"word": "was",
+"start": 10.319,
+"end": 10.55
+},
+{
+"word": "given",
+"start": 10.55,
+"end": 10.926
+},
+{
+"word": "about",
+"start": 10.926,
+"end": 11.301
+},
+{
+"word": "five",
+"start": 11.301,
+"end": 11.532
+},
+{
+"word": "weeks",
+"start": 11.532,
+"end": 11.763
+},
+{
+"word": "to",
+"start": 11.763,
+"end": 11.994
+},
+{
+"word": "divide",
+"start": 11.994,
+"end": 12.369
+},
+{
+"word": "it",
+"start": 12.369,
+"end": 12.6
+},
+{
+"word": "Kashmir",
+"start": 13.12,
+"end": 13.56
+},
+{
+"word": "is",
+"start": 13.56,
+"end": 13.831
+},
+{
+"word": "still",
+"start": 13.831,
+"end": 14.101
+},
+{
+"word": "disputed",
+"start": 14.101,
+"end": 14.71
+},
+{
+"word": "today",
+"start": 14.71,
+"end": 15.15
+},
+{
+"word": "Palestine",
+"start": 15.86,
+"end": 16.51
+},
+{
+"word": "During",
+"start": 16.99,
+"end": 17.365
+},
+{
+"word": "World",
+"start": 17.365,
+"end": 17.595
+},
+{
+"word": "War",
+"start": 17.595,
+"end": 17.825
+},
+{
+"word": "One",
+"start": 17.825,
+"end": 18.2
+},
+{
+"word": "Britain",
+"start": 18.43,
+"end": 18.805
+},
+{
+"word": "made",
+"start": 18.805,
+"end": 19.036
+},
+{
+"word": "competing",
+"start": 19.036,
+"end": 19.555
+},
+{
+"word": "promises",
+"start": 19.555,
+"end": 20.075
+},
+{
+"word": "to",
+"start": 20.075,
+"end": 20.305
+},
+{
+"word": "Arab",
+"start": 20.305,
+"end": 20.68
+},
+{
+"word": "leaders",
+"start": 20.68,
+"end": 21.056
+},
+{
+"word": "and",
+"start": 21.056,
+"end": 21.286
+},
+{
+"word": "to",
+"start": 21.286,
+"end": 21.517
+},
+{
+"word": "the",
+"start": 21.517,
+"end": 21.748
+},
+{
+"word": "Zionist",
+"start": 21.748,
+"end": 22.123
+},
+{
+"word": "movement",
+"start": 22.123,
+"end": 22.642
+},
+{
+"word": "over",
+"start": 22.642,
+"end": 23.018
+},
+{
+"word": "the",
+"start": 23.018,
+"end": 23.248
+},
+{
+"word": "same",
+"start": 23.248,
+"end": 23.479
+},
+{
+"word": "land",
+"start": 23.479,
+"end": 23.71
+},
+{
+"word": "Then",
+"start": 24.18,
+"end": 24.44
+},
+{
+"word": "in",
+"start": 24.44,
+"end": 24.699
+},
+{
+"word": "1948",
+"start": 24.699,
+"end": 25.77
+},
+{
+"word": "it",
+"start": 26.03,
+"end": 26.32
+},
+{
+"word": "left",
+"start": 26.32,
+"end": 26.61
+},
+{
+"word": "The",
+"start": 27.3,
+"end": 27.559
+},
+{
+"word": "Durand",
+"start": 27.559,
+"end": 27.981
+},
+{
+"word": "Line",
+"start": 27.981,
+"end": 28.24
+},
+{
+"word": "Drawn",
+"start": 28.71,
+"end": 28.943
+},
+{
+"word": "in",
+"start": 28.943,
+"end": 29.175
+},
+{
+"word": "1893",
+"start": 29.175,
+"end": 30.28
+},
+{
+"word": "it",
+"start": 30.46,
+"end": 30.713
+},
+{
+"word": "split",
+"start": 30.713,
+"end": 30.966
+},
+{
+"word": "the",
+"start": 30.966,
+"end": 31.218
+},
+{
+"word": "Pashtun",
+"start": 31.218,
+"end": 31.629
+},
+{
+"word": "people",
+"start": 31.629,
+"end": 32.04
+},
+{
+"word": "Afghanistan",
+"start": 32.38,
+"end": 33.038
+},
+{
+"word": "has",
+"start": 33.038,
+"end": 33.267
+},
+{
+"word": "never",
+"start": 33.267,
+"end": 33.638
+},
+{
+"word": "formally",
+"start": 33.638,
+"end": 34.153
+},
+{
+"word": "recognised",
+"start": 34.153,
+"end": 34.811
+},
+{
+"word": "it",
+"start": 34.811,
+"end": 35.04
+},
+{
+"word": "Africa",
+"start": 35.75,
+"end": 36.26
+},
+{
+"word": "European",
+"start": 36.71,
+"end": 37.184
+},
+{
+"word": "powers",
+"start": 37.184,
+"end": 37.526
+},
+{
+"word": "set",
+"start": 37.526,
+"end": 37.737
+},
+{
+"word": "the",
+"start": 37.737,
+"end": 37.947
+},
+{
+"word": "rules",
+"start": 37.947,
+"end": 38.289
+},
+{
+"word": "for",
+"start": 38.289,
+"end": 38.5
+},
+{
+"word": "carving",
+"start": 38.5,
+"end": 38.842
+},
+{
+"word": "up",
+"start": 38.842,
+"end": 39.053
+},
+{
+"word": "the",
+"start": 39.053,
+"end": 39.263
+},
+{
+"word": "continent",
+"start": 39.263,
+"end": 39.737
+},
+{
+"word": "in",
+"start": 39.737,
+"end": 39.948
+},
+{
+"word": "Berlin",
+"start": 39.948,
+"end": 40.29
+},
+{
+"word": "with",
+"start": 40.52,
+"end": 40.749
+},
+{
+"word": "no",
+"start": 40.749,
+"end": 40.978
+},
+{
+"word": "Africans",
+"start": 40.978,
+"end": 41.493
+},
+{
+"word": "in",
+"start": 41.493,
+"end": 41.722
+},
+{
+"word": "the",
+"start": 41.722,
+"end": 41.951
+},
+{
+"word": "room",
+"start": 41.951,
+"end": 42.18
+},
+{
+"word": "Hong",
+"start": 42.86,
+"end": 43.14
+},
+{
+"word": "Kong",
+"start": 43.14,
+"end": 43.42
+},
+{
+"word": "Taken",
+"start": 43.84,
+"end": 44.23
+},
+{
+"word": "after",
+"start": 44.23,
+"end": 44.62
+},
+{
+"word": "the",
+"start": 44.62,
+"end": 44.86
+},
+{
+"word": "Opium",
+"start": 44.86,
+"end": 45.25
+},
+{
+"word": "War",
+"start": 45.25,
+"end": 45.49
+},
+{
+"word": "returned",
+"start": 45.7,
+"end": 46.271
+},
+{
+"word": "in",
+"start": 46.271,
+"end": 46.524
+},
+{
+"word": "1997",
+"start": 46.524,
+"end": 47.57
+},
+{
+"word": "with",
+"start": 47.7,
+"end": 47.937
+},
+{
+"word": "promises",
+"start": 47.937,
+"end": 48.469
+},
+{
+"word": "still",
+"start": 48.469,
+"end": 48.706
+},
+{
+"word": "argued",
+"start": 48.706,
+"end": 49.091
+},
+{
+"word": "over",
+"start": 49.091,
+"end": 49.475
+},
+{
+"word": "today",
+"start": 49.475,
+"end": 49.86
+},
+{
+"word": "The",
+"start": 51.06,
+"end": 51.3
+},
+{
+"word": "empire",
+"start": 51.3,
+"end": 51.69
+},
+{
+"word": "didn't",
+"start": 51.81,
+"end": 52.124
+},
+{
+"word": "cause",
+"start": 52.124,
+"end": 52.438
+},
+{
+"word": "everything",
+"start": 52.438,
+"end": 53.34
+},
+{
+"word": "But",
+"start": 53.71,
+"end": 53.962
+},
+{
+"word": "it",
+"start": 53.962,
+"end": 54.215
+},
+{
+"word": "drew",
+"start": 54.215,
+"end": 54.467
+},
+{
+"word": "the",
+"start": 54.467,
+"end": 54.72
+},
+{
+"word": "starting",
+"start": 54.72,
+"end": 55.13
+},
+{
+"word": "lines",
+"start": 55.13,
+"end": 55.54
+},
+{
+"word": "Subscribe",
+"start": 55.91,
+"end": 56.29
+},
+{
+"word": "to",
+"start": 56.29,
+"end": 56.523
+},
+{
+"word": "Universal",
+"start": 56.523,
+"end": 57.195
+},
+{
+"word": "Chronicle",
+"start": 57.195,
+"end": 57.721
+},
+{
+"word": "for",
+"start": 57.721,
+"end": 57.955
+},
+{
+"word": "the",
+"start": 57.955,
+"end": 58.189
+},
+{
+"word": "history",
+"start": 58.189,
+"end": 58.715
+},
+{
+"word": "behind",
+"start": 58.715,
+"end": 59.094
+},
+{
+"word": "today's",
+"start": 59.094,
+"end": 59.474
+},
+{
+"word": "headlines",
+"start": 59.474,
+"end": 60.0
+}
+]
