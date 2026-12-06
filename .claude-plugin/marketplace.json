@@ -1,0 +1,14 @@
+{
+  "name": "jsmumedbook",
+  "owner": {
+    "name": "docimran07"
+  },
+  "plugins": [
+    {
+      "name": "video-skills",
+      "source": "./",
+      "description": "57 skills for video editing, shorts, captions, motion graphics, FFmpeg, HyperFrames and Three.js."
+    }
+  ],
+  "description": "Video, motion-graphics, FFmpeg and Three.js skills for Claude Code."
+}
