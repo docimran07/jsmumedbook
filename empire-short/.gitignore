@@ -2,3 +2,4 @@ node_modules/
 out/
 jar/voice/*.wav
 ortho/voice/*.wav
+charnley/voice/*.wav
