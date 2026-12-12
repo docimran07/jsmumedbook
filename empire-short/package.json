@@ -7,8 +7,11 @@
     "tsc": "tsc --noEmit"
   },
   "dependencies": {
+    "@fontsource/anton": "^5.3.1",
     "@fontsource/luckiest-guy": "^5.3.1",
     "@fontsource/nunito": "^5.3.1",
+    "@fontsource/playfair-display": "^5.3.1",
+    "@fontsource/special-elite": "^5.3.1",
     "@react-three/fiber": "^9.8.2",
     "@react-three/postprocessing": "^3.2.2",
     "@remotion/bundler": "^4.0.548",

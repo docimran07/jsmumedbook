@@ -3,3 +3,5 @@ out/
 jar/voice/*.wav
 ortho/voice/*.wav
 charnley/voice/*.wav
+khokhli/voice/*.wav
+khokhli/audio/*.wav
