@@ -8,3 +8,4 @@ khokhli/audio/*.wav
 shutdown/voice/*.wav
 shutdown/audio/*.wav
 shutdown/voice/*.mp3
+__pycache__/
