@@ -5,3 +5,6 @@ ortho/voice/*.wav
 charnley/voice/*.wav
 khokhli/voice/*.wav
 khokhli/audio/*.wav
+shutdown/voice/*.wav
+shutdown/audio/*.wav
+shutdown/voice/*.mp3

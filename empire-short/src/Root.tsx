@@ -1,4 +1,5 @@
 import React from "react";
+import { ShutdownReel, SHUTDOWN_FRAMES } from "./videos/shutdown/Shutdown";
 import { KhokhliReel, KHOKHLI_FRAMES } from "./videos/khokhli/Khokhli";
 import { Composition } from "remotion";
 import { EmpireShort, EMPIRE_FRAMES } from "./videos/empire/Empire";
@@ -14,6 +15,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="CharnleyReel" component={CharnleyReel} durationInFrames={CHARNLEY_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="BoneLab" component={BoneLab} durationInFrames={BONELAB_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="KhokhliReel" component={KhokhliReel} durationInFrames={KHOKHLI_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="ShutdownReel" component={ShutdownReel} durationInFrames={SHUTDOWN_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="JarReel" component={JarReel} durationInFrames={JAR_FRAMES} fps={30} width={1080} height={1920} />
   </>
 );
