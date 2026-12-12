@@ -426,3 +426,52 @@ export const ShutdownReel: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+// ===== thumbnails (stills): v = "yt" 1280x720, "reel" 1080x1920 cover =====
+const BigSwitch: React.FC<{ w: number }> = ({ w }) => {
+  const k = w / 250;
+  return (
+    <div style={{ position: "relative", width: 250 * k, height: 330 * k, background: "#f4f1ea", border: `${6 * k}px solid ${C.ink}`, borderRadius: 22 * k, boxShadow: `0 ${24 * k}px ${24 * k}px ${C.shadow}` }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 10 * k, textAlign: "center", fontFamily: FONT.head, fontSize: 52 * k, color: C.red }}>OFF</div>
+      <div style={{ position: "absolute", left: 80 * k, top: 72 * k, width: 80 * k, height: 190 * k, background: "#d9d4c8", border: `${5 * k}px solid ${C.ink}`, borderRadius: 14 * k }} />
+      <div style={{ position: "absolute", left: 90 * k, top: 172 * k, width: 60 * k, height: 80 * k, background: C.red, border: `${5 * k}px solid ${C.ink}`, borderRadius: 10 * k }} />
+      <div style={{ position: "absolute", left: 0, right: 0, bottom: 10 * k, textAlign: "center", fontFamily: FONT.body, fontWeight: 800, fontSize: 22 * k, color: C.ink }}>U.S. GOVERNMENT</div>
+    </div>
+  );
+};
+const StampBox: React.FC<{ text: string; size: number; color?: string; rot?: number; style?: React.CSSProperties }> = ({ text, size, color = C.red, rot = -10, style }) => (
+  <div style={{ position: "absolute", fontFamily: FONT.head, fontSize: size, color, border: `${size * 0.07}px solid ${color}`, padding: `0 ${size * 0.18}px`, lineHeight: 1.05, transform: `rotate(${rot}deg)`, background: "rgba(244,239,230,0.55)", letterSpacing: 2, whiteSpace: "nowrap", ...style }}>{text}</div>
+);
+export const ShutdownThumb: React.FC<{ v?: "yt" | "reel" }> = ({ v = "yt" }) => {
+  useFonts();
+  if (v === "yt") return (
+    <AbsoluteFill style={{ overflow: "hidden" }}>
+      <Paper />
+      <div style={{ position: "absolute", left: 50, top: 50, fontFamily: FONT.body, fontWeight: 800, fontSize: 40, color: "#fbf7ee", background: C.ink, padding: "8px 20px", transform: "rotate(-1.5deg)" }}>WHY DOES THE U.S. KEEP</div>
+      <div style={{ position: "absolute", left: 44, top: 125, fontFamily: FONT.head, fontSize: 250, lineHeight: 0.86, color: C.ink, filter: `drop-shadow(0 8px 0 rgba(0,0,0,0.12))` }}>
+        <span style={{ background: `linear-gradient(transparent 12%, ${C.yellow} 12%, ${C.yellow} 88%, transparent 88%)`, padding: "0 14px" }}>SHUTTING</span><br />
+        <span style={{ background: C.red, color: "#fff", padding: "0 18px", display: "inline-block", transform: "rotate(-2deg)", marginTop: 14 }}>DOWN?</span>
+      </div>
+      <div style={{ position: "absolute", left: 40, top: 610, fontFamily: FONT.type, fontSize: 34, color: C.ink }}>1995 · 2013 · 2018 · 2025 · 2026</div>
+      <div style={{ position: "absolute", left: 960, top: 70, transform: "rotate(5deg)" }}><BigSwitch w={260} /></div>
+      <div style={{ position: "absolute", left: 700, top: 440, width: 520, height: 260, transform: "rotate(-6deg)", boxShadow: shadow }}><Paycheck /></div>
+      <StampBox text="43 DAYS UNPAID" size={74} rot={-12} style={{ left: 735, top: 520 }} />
+      <Grain f={0} />
+    </AbsoluteFill>
+  );
+  return (
+    <AbsoluteFill style={{ overflow: "hidden" }}>
+      <Paper />
+      <div style={{ position: "absolute", left: 0, right: 0, top: 230, textAlign: "center" }}><span style={{ fontFamily: FONT.body, fontWeight: 800, fontSize: 56, color: "#fbf7ee", background: C.ink, padding: "10px 26px", display: "inline-block", transform: "rotate(-1.5deg)" }}>WHY DOES THE U.S. KEEP</span></div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 340, textAlign: "center", fontFamily: FONT.head, fontSize: 250, lineHeight: 0.88, color: C.ink }}>
+        <span style={{ background: `linear-gradient(transparent 12%, ${C.yellow} 12%, ${C.yellow} 88%, transparent 88%)`, padding: "0 14px" }}>SHUTTING</span><br />
+        <span style={{ background: C.red, color: "#fff", padding: "0 22px", display: "inline-block", transform: "rotate(-2deg)", marginTop: 16 }}>DOWN?</span>
+      </div>
+      <div style={{ position: "absolute", left: 130, top: 860, transform: "rotate(-4deg)" }}><BigSwitch w={300} /></div>
+      <div style={{ position: "absolute", left: 470, top: 930, width: 520, height: 260, transform: "rotate(5deg)", boxShadow: shadow }}><Paycheck /></div>
+      <StampBox text="43 DAYS UNPAID" size={72} rot={-10} style={{ left: 490, top: 1020 }} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1300, textAlign: "center", fontFamily: FONT.type, fontSize: 44, color: C.ink }}>1995 · 2013 · 2018 · 2025 · 2026</div>
+      <Grain f={0} />
+    </AbsoluteFill>
+  );
+};

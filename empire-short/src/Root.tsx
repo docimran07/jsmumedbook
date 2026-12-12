@@ -1,5 +1,5 @@
 import React from "react";
-import { ShutdownReel, SHUTDOWN_FRAMES } from "./videos/shutdown/Shutdown";
+import { ShutdownReel, ShutdownThumb, SHUTDOWN_FRAMES } from "./videos/shutdown/Shutdown";
 import { KhokhliReel, KHOKHLI_FRAMES } from "./videos/khokhli/Khokhli";
 import { Composition } from "remotion";
 import { EmpireShort, EMPIRE_FRAMES } from "./videos/empire/Empire";
@@ -16,6 +16,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="BoneLab" component={BoneLab} durationInFrames={BONELAB_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="KhokhliReel" component={KhokhliReel} durationInFrames={KHOKHLI_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="ShutdownReel" component={ShutdownReel} durationInFrames={SHUTDOWN_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="ShutdownThumbYT" component={ShutdownThumb} defaultProps={{ v: "yt" as const }} durationInFrames={1} fps={30} width={1280} height={720} />
+    <Composition id="ShutdownThumbReel" component={ShutdownThumb} defaultProps={{ v: "reel" as const }} durationInFrames={1} fps={30} width={1080} height={1920} />
     <Composition id="JarReel" component={JarReel} durationInFrames={JAR_FRAMES} fps={30} width={1080} height={1920} />
   </>
 );
