@@ -8,7 +8,7 @@ import "@fontsource/inter/800.css";
 import "@fontsource/libre-baskerville/400.css";
 import "@fontsource/libre-baskerville/700.css";
 import "@fontsource/special-elite";
-import { fr, FPS, SC, CAPS, wordAt, SHUTDOWN_FRAMES } from "./timing";
+import { fr, FPS, SC, CAPS, P, wordAt, SHUTDOWN_FRAMES } from "./timing";
 import { C, FONT, clamp, lin, ent, sceneOut, Paper, Grain, Arrive, Highlight, Type, Stamp, HandCircle, Arrow, Band, Headline, torn } from "./kit";
 
 export { SHUTDOWN_FRAMES };
@@ -144,34 +144,34 @@ const Board: React.FC<{ f: number }> = ({ f }) => {
   return (
     <>
       <AbsoluteFill style={{ zIndex: 5 }}>
-        <div style={{ position: "absolute", left: 40, top: 420, width: 1000, height: 790, background: "#b98f5e", backgroundImage: "radial-gradient(rgba(80,50,20,0.35) 1.5px, transparent 2px)", backgroundSize: "9px 9px", boxShadow: shadow, border: "14px solid #7a5532", transform: `scale(${0.9 + 0.1 * ent(f, 7.3, 1).p})`, opacity: ent(f, 7.3).o }} />
+        <div style={{ position: "absolute", left: 40, top: 420, width: 1000, height: 790, background: "#b98f5e", backgroundImage: "radial-gradient(rgba(80,50,20,0.35) 1.5px, transparent 2px)", backgroundSize: "9px 9px", boxShadow: shadow, border: "14px solid #7a5532", transform: `scale(${0.9 + 0.1 * ent(f, 8.6, 1).p})`, opacity: ent(f, 8.6).o }} />
       </AbsoluteFill>
-      <Arrive f={f} t={7.4} x={360} y={470} w={360} h={270} rot={-3} z={12} dist={100}><Card pad={10}><Checkpoint /></Card></Arrive>
+      <Arrive f={f} t={8.7} x={360} y={470} w={360} h={270} rot={-3} z={12} dist={100}><Card pad={10}><Checkpoint /></Card></Arrive>
       <svg style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, zIndex: 13 }}>
-        {pos.map(([x, y], i) => { const k = lin(f, fr(7.9 + i * 0.22), fr(8.3 + i * 0.22)); const [x2, y2] = i === 0 ? [540, 630] : pos[i - 1]; return k > 0 ? <path key={i} d={`M ${x2 + 100} ${y2 + 40} L ${x2 + 100 + (x + 100 - x2 - 100) * k} ${y2 + 40 + (y - y2) * k}`} stroke={C.red} strokeWidth={5} /> : null; })}
+        {pos.map(([x, y], i) => { const k = lin(f, fr(9.0 + i * 0.2), fr(9.4 + i * 0.2)); const [x2, y2] = i === 0 ? [540, 630] : pos[i - 1]; return k > 0 ? <path key={i} d={`M ${x2 + 100} ${y2 + 40} L ${x2 + 100 + (x + 100 - x2 - 100) * k} ${y2 + 40 + (y - y2) * k}`} stroke={C.red} strokeWidth={5} /> : null; })}
       </svg>
       {years.map((y, i) => (
-        <Arrive key={y} f={f} t={7.8 + i * 0.22} x={pos[i][0]} y={pos[i][1]} w={200} h={90} rot={(i % 2 ? 3 : -3)} z={14} dist={80}>
+        <Arrive key={y} f={f} t={8.9 + i * 0.2} x={pos[i][0]} y={pos[i][1]} w={200} h={90} rot={(i % 2 ? 3 : -3)} z={14} dist={80}>
           <div style={{ position: "absolute", inset: 0, background: "#fbf7ee", boxShadow: shadow, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT.head, fontSize: 70, color: C.ink }}>{y}</div>
           <div style={{ position: "absolute", left: 88, top: 20, width: 24, height: 24, borderRadius: "50%", background: C.red, border: "3px solid #5a1015" }} />
         </Arrive>
       ))}
-      <div style={{ position: "absolute", left: 60, top: 180, zIndex: 26, width: 960 }}>{f >= fr(8.87) && <Highlight f={f} t={8.87} size={100} font={FONT.head}>Why does this keep</Highlight>}</div>
-      <div style={{ position: "absolute", left: 60, top: 300, zIndex: 26 }}>{f >= fr(9.4) && <Highlight f={f} t={9.4} size={110} font={FONT.head} color={C.red} ink="#fff">happening?</Highlight>}</div>
+      <div style={{ position: "absolute", left: 60, top: 180, zIndex: 26, width: 960 }}>{f >= fr(8.8) && <Highlight f={f} t={8.8} size={100} font={FONT.head}>Why does America keep</Highlight>}</div>
+      <div style={{ position: "absolute", left: 60, top: 300, zIndex: 26 }}>{f >= fr(wordAt(2, "keeps")) && <Highlight f={f} t={wordAt(2, "keeps")} size={110} font={FONT.head} color={C.red} ink="#fff">shutting down?</Highlight>}</div>
     </>
   );
 };
 
 const Constitution: React.FC<{ f: number }> = ({ f }) => {
-  const tHi = 13.75;
-  const zoom = lin(f, fr(12.2), fr(14.0), 1, 1.35);
-  const k = lin(f, fr(tHi), fr(tHi + 1.4), 0, 1, Easing.inOut(Easing.cubic));
+  const tHi = 20.3;
+  const zoom = lin(f, fr(20.0), fr(21.3), 1, 1.35);
+  const k = lin(f, fr(tHi), fr(tHi + 1.3), 0, 1, Easing.inOut(Easing.cubic));
   const body = "The Migration or Importation of such Persons as any of the States now existing shall think proper to admit, shall not be prohibited by the Congress prior to the Year one thousand eight hundred and eight… The Privilege of the Writ of Habeas Corpus shall not be suspended… No Bill of Attainder or ex post facto Law shall be passed. No Capitation, or other direct, Tax shall be laid… No Tax or Duty shall be laid on Articles exported from any State. No Preference shall be given by any Regulation of Commerce or Revenue to the Ports of one State over those of another…";
   return (
     <>
-      <Band f={f} t={11.1} color="#23201d" seed={5} />
-      <Headline f={f} t={11.3} text="Article I, Section 9" size={120} y={180} />
-      <Arrive f={f} t={11.2} x={70} y={350} w={940} h={860} rot={-2} z={12} dist={300}>
+      <Band f={f} t={19.75} color="#23201d" seed={5} />
+      <Headline f={f} t={19.85} text="Article I, Section 9" size={120} y={180} />
+      <Arrive f={f} t={19.8} x={70} y={350} w={940} h={860} rot={-2} z={12} dist={300}>
         <div style={{ position: "absolute", inset: 0, overflow: "hidden", boxShadow: shadow, background: "radial-gradient(ellipse at 40% 30%, #efe2c2, #dcc79c 75%, #c9ae7c)", clipPath: torn(9, "bottom", 20, 1.4) }}>
           <div style={{ position: "absolute", inset: 0, transform: `scale(${zoom})`, transformOrigin: "50% 62%", padding: "50px 60px", fontFamily: FONT.serif, color: "#3b2a18" }}>
             <div style={{ fontSize: 46, fontWeight: 700, textAlign: "center", marginBottom: 6 }}>Article. I.</div>
@@ -186,19 +186,19 @@ const Constitution: React.FC<{ f: number }> = ({ f }) => {
           </div>
         </div>
       </Arrive>
-      <Arrow f={f} t={tHi + 1.5} x0={980} y0={1260} x1={860} y1={1110} bend={30} color={C.red} />
-      <Type f={f} t={wordAt(5, "unless") + 0.2} text={"Congress must approve it, by law"} size={38} style={{ position: "absolute", left: 120, top: 1270, zIndex: 27, background: C.yellow, padding: "6px 14px", transform: "rotate(-1deg)" }} />
+      <Arrow f={f} t={tHi + 1.4} x0={980} y0={1260} x1={860} y1={1110} bend={30} color={C.red} />
+      <Type f={f} t={wordAt(7, "money")} text={"No deal = no money"} size={38} style={{ position: "absolute", left: 120, top: 1270, zIndex: 27, background: C.yellow, padding: "6px 14px", transform: "rotate(-1deg)" }} />
     </>
   );
 };
 
 const BILLS = ["DEFENSE", "HOMELAND SEC.", "LABOR-HHS-EDU", "AGRICULTURE", "ENERGY-WATER", "INTERIOR", "STATE-FOREIGN", "TRANSPORT-HUD", "COMMERCE-JUSTICE", "FIN. SERVICES", "MILCON-VA", "LEGISLATIVE"];
 const Bills: React.FC<{ f: number }> = ({ f }) => {
-  const tTwelve = wordAt(6, "twelve"), tOct = wordAt(6, "october"), tNever = 21.77, tTape = wordAt(8, "tapes");
+  const tTwelve = wordAt(3, "twelve"), tOct = wordAt(3, "october"), tNever = wordAt(4, "never"), tTape = wordAt(5, "short");
   const grey = lin(f, fr(tNever), fr(tNever + 0.5));
   return (
     <>
-      <Band f={f} t={17.4} color="#23201d" seed={13} />
+      <Band f={f} t={11.1} color="#23201d" seed={13} />
       {BILLS.map((b, i) => {
         const t = tTwelve - 0.3 + i * 0.13, x = 50 + (i % 3) * 245, y = 360 + Math.floor(i / 3) * 190, ok = i === 0 || i === 10;
         const e = ent(f, t, 300);
@@ -208,20 +208,19 @@ const Bills: React.FC<{ f: number }> = ({ f }) => {
       <Headline f={f} t={tTwelve} text="12 bills. 1 deadline." size={112} y={180} />
       <Stamp f={f} t={tNever + 0.2} text="ALMOST ALWAYS MISSED" size={74} rot={-8} style={{ left: 70, top: 1080, zIndex: 40 }} />
       {f >= fr(tTape) && <div style={{ position: "absolute", left: 120, top: 640, width: 680, height: 120, zIndex: 41, background: "rgba(245,235,200,0.82)", border: "2px dashed rgba(120,100,60,0.5)", transformOrigin: "left center", transform: `rotate(-6deg) scaleX(${lin(f, fr(tTape), fr(tTape + 0.5), 0, 1, Easing.out(Easing.cubic))})`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT.head, fontSize: 84, color: C.ink, letterSpacing: 6, boxShadow: `0 8px 14px ${C.shadow}` }}>STOPGAP</div>}
-      <Type f={f} t={wordAt(8, "short") + 0.1} text={"short-term patches"} size={38} style={{ position: "absolute", left: 500, top: 800, zIndex: 42, background: "#fbf7ee", padding: "4px 12px", boxShadow: shadow }} />
+      <Type f={f} t={wordAt(5, "patches")} text={"short-term patches"} size={38} style={{ position: "absolute", left: 500, top: 800, zIndex: 42, background: "#fbf7ee", padding: "4px 12px", boxShadow: shadow }} />
     </>
   );
 };
 
 const Rule: React.FC<{ f: number }> = ({ f }) => {
-  const t1980 = wordAt(10, "nineteen"), tOld = wordAt(10, "old"), tNo = 32.72, tOff = wordAt(12, "flip");
+  const t1980 = wordAt(8, "nineteen"), tOld = wordAt(8, "law"), tNo = wordAt(9, "no"), tOff = wordAt(9, "work");
   const on = f < fr(tOff);
   const flip = lin(f, fr(tOff), fr(tOff) + 4);
   return (
     <>
-      <Band f={f} t={25.95} color="#23201d" seed={17} />
-      <Type f={f} t={26.1} text={"before 1980: agencies kept working"} size={36} style={{ position: "absolute", left: 60, top: 200, zIndex: 27 }} />
-      {f >= fr(t1980) && <Headline f={f} t={t1980} text="1980 — the rule gets strict" size={104} y={250} />}
+      <Band f={f} t={22.95} color="#23201d" seed={17} />
+      {f >= fr(t1980) && <Headline f={f} t={t1980} text="Since 1980: read strictly" size={110} y={200} />}
       <Arrive f={f} t={tOld - 0.4} x={70} y={420} w={560} h={420} rot={-3} z={12}>
         <div style={{ position: "absolute", inset: 0, background: "#6b2f24", borderRadius: 10, boxShadow: shadow, border: "6px solid #3a1812" }}>
           <div style={{ position: "absolute", inset: "26px 30px", border: "3px solid #d9b46a", borderRadius: 6, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", color: "#e8c77c", fontFamily: FONT.serif, fontWeight: 700, textAlign: "center" }}>
@@ -231,7 +230,7 @@ const Rule: React.FC<{ f: number }> = ({ f }) => {
           </div>
         </div>
       </Arrive>
-      <Arrive f={f} t={t1980 + 0.2} x={420} y={700} w={600} h={460} rot={3} z={14}>
+      <Arrive f={f} t={wordAt(8, "read") - 0.2} x={420} y={700} w={600} h={460} rot={3} z={14}>
         <div style={{ position: "absolute", inset: 0, background: "#fbf7ee", boxShadow: shadow, padding: "30px 36px", fontFamily: FONT.type, color: C.ink }}>
           <div style={{ fontSize: 40, letterSpacing: 4, borderBottom: `3px solid ${C.ink}`, paddingBottom: 8 }}>MEMORANDUM · 1980</div>
           <div style={{ fontSize: 26, marginTop: 16, lineHeight: 1.5 }}>FROM: The Attorney General<br />RE: Lapse in appropriations</div>
@@ -239,7 +238,7 @@ const Rule: React.FC<{ f: number }> = ({ f }) => {
           <div style={{ fontSize: 22, marginTop: 14, opacity: 0.7 }}>(except essential services)</div>
         </div>
       </Arrive>
-      <Arrive f={f} t={34.3} x={110} y={880} w={250} h={330} rot={-2} z={16} dist={220}>
+      <Arrive f={f} t={wordAt(9, "no", 1) - 0.3} x={110} y={880} w={250} h={330} rot={-2} z={16} dist={220}>
         <div style={{ position: "absolute", inset: 0, background: "#f4f1ea", border: `6px solid ${C.ink}`, borderRadius: 22, boxShadow: shadow }}>
           <div style={{ position: "absolute", left: 85, top: 70, width: 80, height: 190, background: "#d9d4c8", border: `5px solid ${C.ink}`, borderRadius: 14 }} />
           <div style={{ position: "absolute", left: 95, top: on ? 82 : 170, width: 60, height: 80, background: on ? "#46c46b" : C.red, border: `5px solid ${C.ink}`, borderRadius: 10, transition: "none", transform: `scaleY(${0.8 + 0.2 * (on ? 1 : flip)})` }} />
@@ -252,15 +251,15 @@ const Rule: React.FC<{ f: number }> = ({ f }) => {
 };
 
 const SenateScene: React.FC<{ f: number }> = ({ f }) => {
-  const t60 = wordAt(13, "sixty"), tLev = wordAt(13, "leverage"), tWeapon = 40.56;
+  const t60 = wordAt(10, "sixty"), tLev = wordAt(10, "leverage"), tWeapon = wordAt(11, "bargaining") - 0.3;
   const split = lin(f, fr(t60) - 4, fr(t60) + 8, 0, 1, Easing.out(Easing.cubic));
   const drop = spring({ frame: f - fr(t60), fps: FPS, config: { damping: 9, mass: 0.8, stiffness: 160 } });
   const pull = lin(f, fr(tLev), fr(tLev + 0.6), 0, 1, Easing.out(Easing.back(2)));
   return (
     <>
-      <Band f={f} t={36.2} color="#23201d" seed={19} />
-      <Headline f={f} t={36.35} text="The Senate's 60-vote rule" size={96} y={180} />
-      <Arrive f={f} t={36.3} x={60} y={330} w={960} h={580} rot={-1.5} z={12}><Card><Senate split={split} /></Card></Arrive>
+      <Band f={f} t={28.85} color="#23201d" seed={19} />
+      <Headline f={f} t={28.95} text="The Senate's 60-vote rule" size={96} y={180} />
+      <Arrive f={f} t={28.9} x={60} y={330} w={960} h={580} rot={-1.5} z={12}><Card><Senate split={split} /></Card></Arrive>
       {f >= fr(t60) && <div style={{ position: "absolute", left: 340, top: 360 + (1 - drop) * -400, zIndex: 20, fontFamily: FONT.head, fontSize: 380, color: C.yellow, WebkitTextStroke: `10px ${C.ink}`, lineHeight: 1, transform: `rotate(-4deg)`, filter: `drop-shadow(0 20px 16px ${C.shadow})` }}>60</div>}
       {f >= fr(t60 + 0.15) && <svg style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, zIndex: 19 }}><path d="M 540 860 l -40 60 l 30 40 l -50 70 M 560 870 l 50 50 l -20 50" stroke={C.ink} strokeWidth={6} fill="none" opacity={lin(f, fr(t60 + 0.15), fr(t60 + 0.3))} /></svg>}
       <Label size={44} style={{ position: "absolute", left: 70, top: 920, zIndex: 27, opacity: ent(f, t60 + 0.5).o }}>60 votes needed</Label>
@@ -278,22 +277,22 @@ const SenateScene: React.FC<{ f: number }> = ({ f }) => {
 };
 
 const ROWS = [
-  { y: "1995", d: 21, why: "BUDGET", icon: "budget", p: 15 },
-  { y: "2013", d: 16, why: "OBAMACARE", icon: "health", p: 16 },
-  { y: "2018", d: 35, why: "BORDER WALL", icon: "wall", p: 17 },
-  { y: "2025", d: 43, why: "LONGEST EVER", icon: "clock", p: 18 },
-  { y: "2026", d: 76, why: "HOMELAND SECURITY (PARTIAL)", icon: "badge", p: 19 },
+  { y: "1995", d: 21, why: "BUDGET", icon: "budget", p: 12 },
+  { y: "2013", d: 16, why: "OBAMACARE", icon: "health", p: 13 },
+  { y: "2018", d: 35, why: "BORDER WALL", icon: "wall", p: 14 },
+  { y: "2025", d: 43, why: "LONGEST EVER", icon: "clock", p: 15 },
+  { y: "2026", d: 76, why: "HOMELAND SECURITY (PARTIAL)", icon: "badge", p: 16 },
 ];
 const Timeline: React.FC<{ f: number }> = ({ f }) => (
   <>
-    <Band f={f} t={42.75} color="#23201d" seed={23} />
-    <Headline f={f} t={42.8} text="Shutdowns, by length" size={100} y={180} />
-    <div style={{ position: "absolute", left: 60, top: 320, width: 960, height: 900, zIndex: 11, opacity: ent(f, 42.8).o }}>
+    <Band f={f} t={34.8} color="#23201d" seed={23} />
+    <Headline f={f} t={34.85} text="Shutdowns, by length" size={100} y={180} />
+    <div style={{ position: "absolute", left: 60, top: 320, width: 960, height: 900, zIndex: 11, opacity: ent(f, 34.85).o }}>
       <svg width={960} height={900}>{[0, 25, 50, 75].map((d) => <g key={d}><line x1={150 + d * 8.6} y1={10} x2={150 + d * 8.6} y2={880} stroke="rgba(69,123,157,0.25)" strokeWidth={2} /><text x={150 + d * 8.6 + 6} y={890} fontFamily="Inter" fontSize={20} fill={C.blue}>{d}d</text></g>)}</svg>
     </div>
     {ROWS.map((r, i) => {
-      const t0 = i === 4 ? wordAt(19, "seventy") : wordAt(r.p, r.y === "1995" ? "nineteen" : "twenty") + (i === 0 ? 0 : 0);
-      const tDays = i === 4 ? t0 : wordAt(r.p, ["twenty", "sixteen", "thirty", "forty"][i], i === 0 ? 1 : 0);
+      const t0 = i === 4 ? wordAt(16, "twenty") : P[r.p].a;
+      const tDays = wordAt(r.p, ["twenty", "sixteen", "thirty", "forty", "seventy"][i]);
       const k = lin(f, fr(tDays), fr(tDays + 0.8), 0, 1, Easing.out(Easing.cubic));
       const e = ent(f, t0 - 0.1, 120); const top = 340 + i * 172, W = r.d * 8.6;
       if (e.o <= 0) return null;
@@ -308,19 +307,19 @@ const Timeline: React.FC<{ f: number }> = ({ f }) => (
         </div>
       );
     })}
-    <Stamp f={f} t={wordAt(18, "longest")} text="RECORD" size={64} rot={-8} color={C.ink} style={{ left: 250, top: 880, zIndex: 30 }} />
+    <Stamp f={f} t={wordAt(15, "longest")} text="RECORD" size={64} rot={-8} color={C.ink} style={{ left: 250, top: 880, zIndex: 30 }} />
   </>
 );
 
 const Today: React.FC<{ f: number }> = ({ f }) => {
-  const tMid = wordAt(20, "midnight"), tBought = 60.85, tMar = wordAt(22, "march");
+  const tMid = wordAt(17, "midnight"), tBought = wordAt(17, "midnight") + 0.35, tMar = wordAt(18, "march");
   const min = 50 + 9 * lin(f, fr(56.5), fr(tMid), 0, 1, Easing.linear);
   const flip = lin(f, fr(tMar) - 8, fr(tMar), 0, 1, Easing.in(Easing.cubic));
   return (
     <>
       <Band f={f} t={56.3} color="#23201d" seed={29} />
       <Arrive f={f} t={56.4} x={700} y={190} w={300} h={300} rot={4} z={16}><div style={{ position: "absolute", inset: 0, filter: `drop-shadow(0 18px 18px ${C.shadow})` }}><Clock min={Math.floor(min)} /></div></Arrive>
-      <Arrive f={f} t={wordAt(20, "congress") - 0.2} x={60} y={420} w={760} h={560} rot={-2} z={12}>
+      <Arrive f={f} t={wordAt(17, "december") - 0.1} x={60} y={420} w={760} h={560} rot={-2} z={12}>
         <div style={{ position: "absolute", inset: 0, background: "#f2eee4", boxShadow: shadow, padding: "26px 34px", fontFamily: FONT.serif, color: "#1d1a16" }}>
           <div style={{ textAlign: "center", fontSize: 54, fontWeight: 700, borderBottom: "4px double #1d1a16", paddingBottom: 6, letterSpacing: 1 }}>The Chronicle Extra</div>
           <div style={{ display: "flex", justifyContent: "space-between", fontSize: 18, padding: "6px 0", borderBottom: "1px solid #1d1a16" }}><span>WASHINGTON</span><span>THURSDAY, DECEMBER 11</span><span>LATE EDITION</span></div>
@@ -330,17 +329,17 @@ const Today: React.FC<{ f: number }> = ({ f }) => {
         </div>
       </Arrive>
       <Stamp f={f} t={tBought} text="ONLY BOUGHT TIME" size={66} rot={-7} style={{ left: 150, top: 1000, zIndex: 30 }} />
-      <Arrive f={f} t={61.9} x={720} y={840} w={290} h={330} rot={5} z={20} dist={260}>
+      <Arrive f={f} t={wordAt(18, "next")} x={720} y={840} w={290} h={330} rot={5} z={20} dist={260}>
         <CalPage mon={flip > 0.5 ? "MARCH" : "DEC"} day={flip > 0.5 ? "19" : "11"} color={flip > 0.5 ? C.blue : C.red} />
       </Arrive>
       <HandCircle f={f} t={tMar + 0.05} cx={865} cy={1020} rx={185} ry={200} color={C.yellow} w={14} />
-      {f >= fr(tMar) && <Label size={40} style={{ position: "absolute", left: 640, top: 790, zIndex: 31, background: C.yellow, padding: "4px 12px" }}>Next deadline</Label>}
+      {f >= fr(wordAt(18, "next")) && <Label size={40} style={{ position: "absolute", left: 640, top: 790, zIndex: 31, background: C.yellow, padding: "4px 12px" }}>Next deadline</Label>}
     </>
   );
 };
 
 const Sides: React.FC<{ f: number }> = ({ f }) => {
-  const tR = wordAt(24, "critics"), tear = lin(f, fr(63.0), fr(63.5), 0, 1, Easing.out(Easing.cubic));
+  const tR = wordAt(20, "critics"), tear = lin(f, fr(63.0), fr(63.5), 0, 1, Easing.out(Easing.cubic));
   return (
     <>
       <div style={{ position: "absolute", left: -20, top: 300, width: 560, height: 960, zIndex: 12, transform: `translateX(${-30 * tear}px) rotate(-1.5deg)`, opacity: tear, background: "#fbf7ee", boxShadow: shadow, clipPath: "polygon(0 0, 100% 0, 96% 8%, 100% 17%, 95% 27%, 99% 38%, 94% 50%, 100% 61%, 95% 72%, 99% 84%, 96% 92%, 100% 100%, 0 100%)" }}>
@@ -357,18 +356,18 @@ const Sides: React.FC<{ f: number }> = ({ f }) => {
           <rect x="200" y="590" width="160" height="70" fill="#fff" stroke={C.ink} strokeWidth="5" /><text x="280" y="637" textAnchor="middle" fontFamily="Bebas Neue" fontSize="40" fill={C.red}>NO PAY</text>
         </svg>
       </div>
-      <div style={{ position: "absolute", left: 40, top: 190, zIndex: 26 }}>{f >= fr(63.3) && <Highlight f={f} t={63.4} size={72} font={FONT.head}>A tool to force change</Highlight>}</div>
+      <div style={{ position: "absolute", left: 40, top: 190, zIndex: 26 }}>{f >= fr(wordAt(19, "tool") - 0.1) && <Highlight f={f} t={wordAt(19, "tool") - 0.1} size={72} font={FONT.head}>A tool to force change</Highlight>}</div>
       <div style={{ position: "absolute", left: 300, top: 1290, zIndex: 26 }}>{f >= fr(tR) && <Highlight f={f} t={tR + 0.1} size={72} font={FONT.head} color={C.red} ink="#fff">Workers pay the price</Highlight>}</div>
       <Arrow f={f} t={63.9} x0={330} y0={300} x1={300} y1={420} bend={-30} color={C.yellow} w={12} />
       <Arrow f={f} t={tR + 0.6} x0={700} y0={1280} x1={780} y1={1150} bend={30} color={C.yellow} w={12} />
-      <Type f={f} t={63.4} text={"SUPPORTERS"} size={36} style={{ position: "absolute", left: 60, top: 300, zIndex: 27 }} />
+      <Type f={f} t={63.22} text={"SUPPORTERS"} size={36} style={{ position: "absolute", left: 60, top: 300, zIndex: 27 }} />
       <Type f={f} t={tR} text={"CRITICS"} size={36} style={{ position: "absolute", left: 600, top: 300, zIndex: 27 }} />
     </>
   );
 };
 
 const Cta: React.FC<{ f: number }> = ({ f }) => {
-  const a = 69.0, tF = wordAt(25, "follow");
+  const a = 68.9, tF = wordAt(21, "follow");
   const s = spring({ frame: f - fr(a + 0.2), fps: FPS, config: { damping: 10, mass: 0.7, stiffness: 200 } });
   const click = f >= fr(71.6);
   const press = click ? 1 - 0.08 * Math.exp(-(f - fr(71.6)) / 3) : 1;
@@ -387,7 +386,7 @@ const Cta: React.FC<{ f: number }> = ({ f }) => {
 };
 
 const Captions: React.FC<{ f: number }> = ({ f }) => {
-  const s = f / FPS; const c = CAPS.find((k) => s >= k.a - 0.05 && s < k.b + 0.12);
+  const s = f / FPS; const c = [...CAPS].reverse().find((k) => s >= k.a - 0.05 && s < k.b + 0.12);
   if (!c || s > 72.4) return null;
   const k = lin(f, fr(c.a - 0.05), fr(c.a - 0.05) + 4);
   return (

@@ -6,16 +6,14 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from dsp import SR, ns, tt, rng, dbg, lp, hp, bp, pan, st, place, fades, integrated, read_wav, write_wav
 import sfx_gen as G
 DUR = 75.5; N = ns(DUR)
-P = [(p["a"], p["b"], p["t"]) for p in json.load(open(os.path.join(HERE, "../voice/phrases.json")))]
-def syl(w): return max(1, len(re.findall(r"[aeiou]+", w.lower())) )
-def word(pi, w, nth=0):
-    a, b, t = P[pi]; ws = t.split(); tot = sum(syl(x) for x in ws); acc = 0; seen = 0
-    for x in ws:
-        if re.sub(r"[^a-z0-9@.]", "", x.lower()).startswith(w):
-            if seen == nth: return a + (b - a) * acc / tot
+W = json.load(open(os.path.join(HERE, "../voice/words.json")))
+def word(pi, w, nth=0):   # real start time of a word (forced alignment), same as wordAt() in timing.ts
+    seen = 0
+    for x in W[pi]["words"]:
+        if re.sub(r"[^a-z0-9'-]", "", x["w"].lower()).startswith(w):
+            if seen == nth: return x["a"]
             seen += 1
-        acc += syl(x)
-    return a
+    raise KeyError((pi, w))
 r = rng(21); out = np.zeros((2, N))
 def put(x, t0, g=1.0, p=0.0):
     place(out, (pan(x, p) if np.ndim(x) == 1 else x) * g, t0)
@@ -60,35 +58,33 @@ def count(t0, dur, n, g=0.4):   # typewriter ticks while a number counts up
     for i in range(n): put(key(), t0 + dur * (i / n) ** 0.6, g * r.uniform(0.7, 1.1), r.uniform(-0.3, 0.3))
 
 # paper slides on every slide-in
-for t0 in (0.25, word(0, "paycheck"), 7.3, 7.4, 11.2, 17.4, word(6, "october") - 0.1, 25.95, word(10, "old") - 0.4, word(10, "nineteen") + 0.2,
-           34.3, 36.3, 42.8, 56.4, word(20, "congress") - 0.2, 61.9, 69.0, word(25, "follow") + 0.4):
+for t0 in (0.25, word(0, "paycheck"), 8.6, 8.7, 11.1, word(3, "october") - 0.1, 19.8, 22.95, word(8, "law") - 0.4, word(8, "read") - 0.2,
+           word(9, "no", 1) - 0.3, 28.9, 34.85, 56.4, word(17, "december") - 0.1, word(18, "next"), 68.9, word(21, "follow") + 0.4):
     put(slide(), t0, 0.9, r.uniform(-.3, .3))
-for i in range(5): put(slide(0.22, 0.18), 7.8 + i * 0.22, 0.6, r.uniform(-.5, .5))       # year cards
-for i in range(12): put(slide(0.2, 0.15), word(6, "twelve") - 0.3 + i * 0.13, 0.5, r.uniform(-.5, .5))  # folders
-for i in range(5): put(slide(0.25, 0.16), [word(15, "nineteen"), word(16, "twenty"), word(17, "twenty"), word(18, "twenty"), word(19, "seventy")][i] - 0.1, 0.6)
+for i in range(5): put(slide(0.22, 0.18), 8.9 + i * 0.2, 0.6, r.uniform(-.5, .5))       # year cards
+for i in range(12): put(slide(0.2, 0.15), word(3, "twelve") - 0.3 + i * 0.13, 0.5, r.uniform(-.5, .5))  # folders
+for t0 in (W[12]["a"], W[13]["a"], W[14]["a"], W[15]["a"], word(16, "twenty")): put(slide(0.25, 0.16), t0 - 0.1, 0.6)
 # marker squeaks on highlights + hand-drawn circles
-for t0 in (0.15, 8.87, 9.4, 13.75, 32.72, word(13, "leverage") + 0.1, 63.4, word(24, "critics") + 0.1): put(marker(0.5), t0, 0.8, r.uniform(-.2, .2))
-for t0 in (word(1, "forty") + 0.15, word(22, "march") + 0.05): put(marker(0.6), t0, 0.7)
-put(marker(0.4), 15.15, 0.5)
+for t0 in (0.15, 8.8, word(2, "keeps"), 20.3, word(9, "no"), word(10, "leverage") + 0.1, word(19, "tool") - 0.1, word(20, "critics") + 0.1):
+    put(marker(0.5), t0, 0.8, r.uniform(-.2, .2))
+for t0 in (word(1, "forty") + 0.15, word(18, "march") + 0.05): put(marker(0.6), t0, 0.7)
 # typewriter reveals
-typing(word(5, "unless") + 0.2, 32); typing(word(8, "short") + 0.1, 18); typing(26.1, 34); typing(63.4, 10); typing(word(24, "critics"), 7)
-typing(word(25, "follow") + 0.9, 36)
+typing(word(7, "money"), 18); typing(word(5, "patches"), 18); typing(63.22, 10); typing(word(20, "critics"), 7)
+typing(word(21, "follow") + 0.9, 36)
 # counting numbers
 count(word(1, "forty"), 0.5, 8)
-for i, (p, w, n) in enumerate(((15, "twenty", 1), (16, "sixteen", 0), (17, "thirty", 0), (18, "forty", 0))):
-    count(word(p, w, n), 0.8, 9)
-count(word(19, "seventy"), 0.8, 12)
+for p, w in ((12, "twenty"), (13, "sixteen"), (14, "thirty"), (15, "forty"), (16, "seventy")): count(word(p, w), 0.8, 9 if p < 16 else 12)
 # stamps
-for t0 in (word(1, "without"), 21.97, 40.86, word(18, "longest"), 60.85): put(stamp(), t0, 0.9)
-put(stamp(1.2), 69.2, 0.9); put(thud(), 69.22, 0.5)        # logo stamp
-put(thud(), word(13, "sixty"), 0.7)                         # the 60 drops
-put(tear(0.5), word(8, "tapes"), 0.5)                       # tape strip
+for t0 in (word(1, "without"), word(4, "never") + 0.2, word(11, "bargaining"), word(15, "longest"), word(17, "midnight") + 0.35): put(stamp(), t0, 0.9)
+put(stamp(1.2), 69.1, 0.9); put(thud(), 69.12, 0.5)        # logo stamp
+put(thud(), word(10, "sixty"), 0.7)                         # the 60 drops
+put(tear(0.5), word(5, "short"), 0.5)                       # tape strip
 # switch flips off
-put(click(), word(12, "flip"), 1.0); put(thud(), word(12, "flip") + 0.03, 0.5)
+put(click(), word(9, "work"), 1.0); put(thud(), word(9, "work") + 0.03, 0.5)
 # clock ticking to midnight
 t = 56.5
-while t < word(20, "midnight"): put(tick(), t, 0.5, 0.3); t += 0.5
-put(G.clink(r, 1800, dur=0.4), word(20, "midnight"), 0.4)
+while t < word(17, "midnight"): put(tick(), t, 0.5, 0.3); t += 0.5
+put(G.clink(r, 1800, dur=0.4), word(17, "midnight"), 0.4)
 # torn paper: both sides
 put(tear(0.8), 63.0, 0.9)
 # follow button press
