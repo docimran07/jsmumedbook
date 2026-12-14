@@ -1,0 +1,52 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Poppins", sans-serif; color: #f4f7fb; background: transparent; }
+    #prob-col { position: absolute; left: 120px; top: 288px; width: 768px; height: 960px; display: flex; flex-direction: column; justify-content: center; gap: 40px; perspective: 1200px; }
+    .prob-line { font-size: 96px; font-weight: 800; line-height: 1; letter-spacing: -0.02em; text-shadow: 0 6px 30px rgba(0,0,0,.7); position: relative; }
+    .prob-line .bad { color: #ff5c6c; position: relative; display: inline-block; }
+    #prob-strike { position: absolute; left: -6px; right: -6px; top: 52%; height: 10px; border-radius: 5px; background: #ff5c6c; transform-origin: left center; box-shadow: 0 0 20px rgba(255,92,108,.8); }
+    /* glitch copies of "Wrong keys." */
+    .prob-ghost { position: absolute; left: 0; top: 0; white-space: nowrap; mix-blend-mode: screen; }
+    #prob-gr { color: #ff2a4a; } #prob-gb { color: #2ee6ff; }
+    #prob-x { position: absolute; right: 0; top: -40px; width: 120px; height: 120px; border-radius: 50%; background: #ff5c6c; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 50px rgba(255,92,108,.7); }
+    #prob-cal { display: flex; gap: 12px; margin-top: 6px; }
+    .prob-m { width: 92px; height: 104px; border-radius: 14px; background: #f3ecee; color: #b3263a; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800; box-shadow: 0 14px 30px rgba(0,0,0,.45); transform-origin: 50% 0; }
+    .prob-m small { font-size: 16px; letter-spacing: .1em; color: #7a5560; } .prob-m b { font-size: 40px; line-height: 1; }
+  </style>
+  <div id="root" data-composition-id="problem" data-width="1080" data-height="1920">
+    <div id="prob-stage" style="position:absolute;inset:0">
+      <div id="prob-col">
+        <div class="prob-line" id="prob-l1">Random PDFs.</div>
+        <div class="prob-line" id="prob-l2" data-layout-allow-overlap>
+          <span class="prob-ghost" id="prob-gr" aria-hidden="true" data-layout-ignore>Wrong keys.</span><span class="prob-ghost" id="prob-gb" aria-hidden="true" data-layout-ignore>Wrong keys.</span>
+          <span class="bad">Wrong<span id="prob-strike"></span></span> keys.
+          <div id="prob-x"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg></div>
+        </div>
+        <div class="prob-line" id="prob-l3">Wasted <span class="bad">months.</span></div>
+        <div id="prob-cal">
+          <div class="prob-m"><small>MON</small><b>1</b></div><div class="prob-m"><small>MON</small><b>2</b></div><div class="prob-m"><small>MON</small><b>3</b></div>
+          <div class="prob-m"><small>MON</small><b>4</b></div><div class="prob-m"><small>MON</small><b>5</b></div><div class="prob-m"><small>MON</small><b>6</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const slam = (sel, t) => {
+      tl.fromTo(sel, { scale: 1.9, opacity: 0, filter: "blur(10px)", rotationX: 30 }, { scale: 1, opacity: 1, filter: "blur(0px)", rotationX: 0, duration: 0.32, ease: "power4.out" }, t);
+    };
+    // the impact shakes the frame for a few frames, once per slam
+    const shake = (t) => tl.fromTo("#prob-col", { x: 0, y: 0 }, { keyframes: [{ x: -14, y: 8, duration: 0.04 }, { x: 12, y: -6, duration: 0.04 }, { x: -6, y: 4, duration: 0.04 }, { x: 0, y: 0, duration: 0.05 }] }, t + 0.25);
+    slam("#prob-l1", 1.75); shake(1.75);   // "random PDFs"
+    slam("#prob-l2", 3.8);  shake(3.8);    // "unverified answer keys"
+    // glitch: colour-split copies jitter for half a second, then lock
+    tl.fromTo("#prob-gr", { x: 0, opacity: 0 }, { keyframes: [{ x: -10, opacity: 0.8, duration: 0.05 }, { x: 6, duration: 0.05 }, { x: -4, duration: 0.05 }, { x: 8, duration: 0.05 }, { x: 0, opacity: 0, duration: 0.1 }] }, 4.1);
+    tl.fromTo("#prob-gb", { x: 0, opacity: 0 }, { keyframes: [{ x: 10, opacity: 0.8, duration: 0.05 }, { x: -6, duration: 0.05 }, { x: 4, duration: 0.05 }, { x: -8, duration: 0.05 }, { x: 0, opacity: 0, duration: 0.1 }] }, 4.1);
+    tl.fromTo("#prob-strike", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "expo.out" }, 6.0);
+    tl.fromTo("#prob-x", { scale: 0, rotation: -120 }, { scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2)" }, 6.1);
+    slam("#prob-l3", 7.3);  shake(7.3);    // "only after the result"
+    // months flip down one after another
+    tl.fromTo("#prob-cal .prob-m", { rotationX: -100, opacity: 0 }, { rotationX: 0, opacity: 1, duration: 0.4, stagger: 0.12, ease: "back.out(1.6)" }, 7.6);
+    window.__timelines["problem"] = tl;
+  </script>
+</template>

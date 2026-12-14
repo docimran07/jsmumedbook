@@ -1,0 +1,48 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Poppins", sans-serif; color: #f4f7fb; background: transparent; }
+    #sol-col { position: absolute; left: 120px; top: 288px; width: 768px; height: 960px; display: flex; flex-direction: column; align-items: center; text-align: center; perspective: 1200px; }
+    #sol-space { height: 450px; flex: none; }
+    #sol-mark { font-size: 132px; overflow: hidden; padding: 0 10px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; position: relative; }
+    #sol-mark .c { display: inline-block; transform-origin: 50% 70%; }
+    #sol-mark .two { color: #2ee6b8; text-shadow: 0 0 40px rgba(46,230,184,.6); }
+    #sol-shine { position: absolute; top: -10px; bottom: -10px; width: 120px; left: 0; background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.55) 50%, rgba(255,255,255,0) 100%); mix-blend-mode: overlay; }
+    #sol-sub { font-size: 42px; font-weight: 600; line-height: 1.2; margin-top: 16px; color: #c9d6ea; }
+    #sol-badge { margin-top: 34px; display: flex; align-items: center; gap: 16px; padding: 20px 34px; border-radius: 999px; border: 3px solid #2ee6b8; background: rgba(10,26,51,.7); font-size: 36px; font-weight: 700; position: relative; overflow: hidden; box-shadow: 0 0 40px rgba(46,230,184,.3); }
+    #sol-badge .dot { width: 50px; height: 50px; border-radius: 50%; background: #2ee6b8; display: flex; align-items: center; justify-content: center; }
+    #sol-bshine { position: absolute; top: 0; bottom: 0; left: 0; width: 90px; background: linear-gradient(100deg, rgba(46,230,184,0), rgba(46,230,184,.45), rgba(46,230,184,0)); }
+    #sol-explain { margin-top: 30px; font-size: 52px; font-weight: 800; line-height: 1.12; }
+    #sol-explain span { display: inline-block; }
+    #sol-explain .acc { color: #2ee6b8; position: relative; }
+    #sol-uline { position: absolute; left: 0; right: 0; bottom: -4px; height: 9px; border-radius: 5px; background: #2ee6b8; transform-origin: left center; }
+  </style>
+  <div id="root" data-composition-id="solution" data-width="1080" data-height="1920">
+    <div id="sol-col">
+      <div id="sol-space"></div>
+      <div id="sol-mark" data-layout-allow-overflow><span class="c">P</span><span class="c">a</span><span class="c">t</span><span class="c">h</span><span class="c two">2</span><span class="c">P</span><span class="c">a</span><span class="c">s</span><span class="c">s</span><div id="sol-shine"></div></div>
+      <div id="sol-sub">Dentistry Induction &amp;<br />Residency QBank</div>
+      <div id="sol-badge">
+        <div id="sol-bshine"></div>
+        <div class="dot"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0a1a33" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7" /></svg></div>
+        Induction 2026 · Keys Verified
+      </div>
+      <div id="sol-explain"><span>Every</span> <span>BCQ</span> <span class="acc">explained<i id="sol-uline"></i></span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // "we built the Path2Pass...": the 3D tooth dives in behind, the letters flip in under it
+    tl.fromTo("#sol-mark .c", { rotationY: -90, opacity: 0, z: -200 }, { rotationY: 0, opacity: 1, z: 0, duration: 0.6, stagger: 0.045, ease: "back.out(1.4)" }, 0.55);
+    tl.fromTo("#sol-shine", { x: -160, opacity: 1 }, { x: 900, duration: 0.7, ease: "power2.inOut" }, 1.4);
+    tl.fromTo("#sol-sub", { opacity: 0, y: 20, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, 2.4);
+    // "every key is examiner-verified": the badge stamps down and a light runs across it
+    tl.fromTo("#sol-badge", { scale: 1.5, opacity: 0, rotationX: 60 }, { scale: 1, opacity: 1, rotationX: 0, duration: 0.45, ease: "back.out(1.8)" }, 5.7);
+    tl.fromTo("#sol-bshine", { x: -100 }, { x: 640, duration: 0.6, ease: "power2.inOut" }, 6.2);
+    // "every BCQ has an explanation"
+    tl.fromTo("#sol-explain span", { opacity: 0, y: 40, rotationX: -70 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.4, stagger: 0.09, ease: "back.out(1.5)" }, 8.4);
+    tl.fromTo("#sol-uline", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "expo.out" }, 9.9);
+    // Out: the text falls away as the tooth flies through the camera
+    tl.to("#sol-col", { scale: 1.4, opacity: 0, filter: "blur(14px)", duration: 0.3, ease: "power3.in" }, 11.78);
+    window.__timelines["solution"] = tl;
+  </script>
+</template>

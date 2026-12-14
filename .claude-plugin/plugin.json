@@ -1,0 +1,9 @@
+{
+  "name": "video-skills",
+  "version": "1.0.0",
+  "description": "57 skills for video editing, shorts, captions, motion graphics, FFmpeg, HyperFrames and Three.js.",
+  "skills": "./.claude/skills/",
+  "author": {
+    "name": "docimran07"
+  }
+}
