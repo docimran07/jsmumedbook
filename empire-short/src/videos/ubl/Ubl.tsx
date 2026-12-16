@@ -78,6 +78,19 @@ const BuildingSvg: React.FC<{ label: string; sub?: string; color?: string; w: nu
     {sub && <text x="150" y="292" textAnchor="middle" fontFamily="Inter" fontWeight={800} fontSize={22} fill={C.ink}>{sub}</text>}
   </svg>
 );
+const PH = { factory: "ubl/img/factory.png", dukaan: "ubl/img/dukaan.png", startup: "ubl/img/startup.png", sbp: "ubl/img/sbp_building.png", gov: "ubl/img/parliament.png", rupees: "ubl/img/rupees.png", shopkeeper: "ubl/img/shopkeeper.png", trader: "ubl/img/trader.png" };
+const Inst: React.FC<{ kind: "sbp" | "gov"; w: number }> = ({ kind, w }) => {
+  const H = w * 0.9, ar = kind === "sbp" ? 1029 / 1100 : 394 / 1100, ih = Math.min(H - w * 0.09, w * ar), iw = ih / ar;
+  return (
+    <div style={{ position: "relative", width: w, height: H }}>
+      <Img src={staticFile(kind === "sbp" ? PH.sbp : PH.gov)} style={{ position: "absolute", left: (w - iw) / 2, top: H - w * 0.09 - ih, width: iw, height: ih, filter: `drop-shadow(0 14px 14px ${C.shadow})` }} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: H - w * 0.085, textAlign: "center" }}>
+        <span style={{ fontFamily: FONT.head, fontSize: Math.max(22, w * 0.085), background: kind === "sbp" ? C.green : C.ink, color: "#fff", padding: "0 12px", letterSpacing: 1, boxShadow: `0 6px 8px ${C.shadow}` }}>{kind === "sbp" ? "STATE BANK" : "GOVERNMENT"}</span>
+      </div>
+      {kind === "sbp" && <div style={{ position: "absolute", right: -w * 0.04, top: H - w * 0.09 - ih - w * 0.06, width: w * 0.3, height: w * 0.3, borderRadius: "50%", background: "#fff", boxShadow: `0 8px 10px ${C.shadow}`, transform: "rotate(-8deg)" }}><Img src={staticFile(LOGO.sbp)} style={{ width: "100%", height: "100%" }} /></div>}
+    </div>
+  );
+};
 const Sticker: React.FC<{ src: string; w: number; pad?: number; rot?: number; round?: boolean }> = ({ src, w, pad = 18, rot = -2, round }) => (
   <div style={{ display: "inline-block", background: "#fff", padding: pad, borderRadius: round ? "50%" : 10, transform: `rotate(${rot}deg)`, boxShadow: shadow, lineHeight: 0 }}>
     <Img src={staticFile(src)} style={{ width: w, display: "block" }} />
@@ -164,7 +177,7 @@ const Flow: React.FC<{ f: number; t0: number; t1: number; p0: number[]; c: numbe
     if (f < s || f > e + 6) return null;
     const k = lin(f, s, e, 0, 1, Easing.inOut(Easing.quad)); const [x, y] = qb(p0, c, p1, k);
     const o = lin(f, s, s + 3) * (1 - lin(f, e, e + 6));
-    return <div key={i} style={{ position: "absolute", left: x - w / 2, top: y - w / 4, zIndex: z, opacity: o, transform: `rotate(${Math.sin(i * 2.1 + f * 0.15) * 14}deg)`, filter: `drop-shadow(0 6px 6px ${C.shadow})` }}><Note w={w} /></div>;
+    return <div key={i} style={{ position: "absolute", left: x - w / 2, top: y - w / 4, zIndex: z, opacity: o, transform: `rotate(${Math.sin(i * 2.1 + f * 0.15) * 14}deg)`, filter: `drop-shadow(0 6px 6px ${C.shadow})` }}><Img src={staticFile(PH.rupees)} style={{ width: w * 1.15, display: "block" }} /></div>;
   })}</>
 );
 const CrossOut: React.FC<{ f: number; t: number; w: number; h: number; style?: React.CSSProperties }> = ({ f, t, w, h, style }) => {
@@ -184,7 +197,7 @@ const Strike: React.FC<{ f: number; t: number; w: number; style?: React.CSSPrope
 
 // ===== scenes =====
 const Hook: React.FC<{ f: number }> = ({ f }) => {
-  const items = [{ t: T(0, 3), el: <Factory />, n: "FACTORY" }, { t: T(0, 5), el: <Shop />, n: "DUKAAN" }, { t: T(0, 7), el: <Startup />, n: "STARTUP" }];
+  const items = [{ t: T(0, 3), src: PH.factory, n: "FACTORY" }, { t: T(0, 5), src: PH.dukaan, n: "DUKAAN" }, { t: T(0, 7), src: PH.startup, n: "STARTUP" }];
   const tNa = T(0, 15), t130 = T(1, 5), tProfit = T(1, 10), tSal = T(2, 5), tBank = T(2, 8);
   const v = count(f, t130, T(1, 8) + 0.2, 130);
   const slide = lin(f, fr(tSal), fr(tBank) + 6, 0, 1, Easing.inOut(Easing.cubic));
@@ -193,9 +206,9 @@ const Hook: React.FC<{ f: number }> = ({ f }) => {
       <Band f={f} t={0.2} color="#23201d" seed={2} />
       {items.map((it, i) => (
         <Arrive key={i} f={f} t={it.t} x={40 + i * 340} y={220} w={320} h={300} rot={[-3, 2, -1.5][i]} z={12 + i} dist={240}>
-          <div style={{ position: "absolute", inset: 0, background: "#fbf7ee", boxShadow: shadow, padding: 14, filter: `grayscale(${lin(f, fr(tNa), fr(tNa) + 8)})` }}>
-            <div style={{ height: 220 }}>{it.el}</div>
-            <Label size={30} style={{ textAlign: "center" }}>{it.n}</Label>
+          <div style={{ position: "absolute", inset: 0, filter: `brightness(${1 - 0.25 * lin(f, fr(tNa), fr(tNa) + 8)})` }}>
+            <Img src={staticFile(it.src)} style={{ position: "absolute", left: 0, top: 0, width: 320, height: 250, objectFit: "contain", objectPosition: "center bottom", filter: `drop-shadow(0 14px 12px ${C.shadow})` }} />
+            <div style={{ position: "absolute", left: 0, right: 0, top: 256, textAlign: "center" }}><span style={{ fontFamily: FONT.head, fontSize: 40, background: C.ink, color: "#fff", padding: "0 14px" }}>{it.n}</span></div>
           </div>
           <CrossOut f={f} t={tNa + i * 0.08} w={320} h={300} style={{ left: 0, top: 0 }} />
         </Arrive>
@@ -241,7 +254,7 @@ const Setup: React.FC<{ f: number }> = ({ f }) => {
         </div>}
       </Out>
       <Arrive f={f} t={tSbp - 0.05} x={130} y={640} w={820} h={740} z={20} dist={500}>
-        <Building label="STATE BANK OF PAKISTAN" color="#d8e8dc" w={820} />
+        <Img src={staticFile(PH.sbp)} style={{ width: 820, filter: `drop-shadow(0 24px 22px ${C.shadow})` }} />
       </Arrive>
       {f >= fr(tSbp) && (() => { const k = spring({ frame: f - fr(tSbp + 0.1), fps: FPS, config: { damping: 12, mass: 0.8, stiffness: 150 } }); return (
         <div style={{ position: "absolute", left: 340, top: 520, width: 400, height: 400, zIndex: 25, transform: `rotate(${(1 - k) * -120}deg) scale(${interpolate(k, [0, 1], [0.3, 1])})`, opacity: Math.min(1, k * 2) }}>
@@ -262,7 +275,7 @@ const Omo: React.FC<{ f: number }> = ({ f }) => {
       <Band f={f} t={26.35} color="#23201d" seed={7} />
       <Out f={f} t={cut}>
         <Headline f={f} t={26.5} text="Har hafte" size={110} y={195} />
-        <Arrive f={f} t={26.55} x={50} y={360} w={380} h={340} z={14} dist={200}><Building label="STATE BANK" logo="sbp" color="#d8e8dc" w={380} /></Arrive>
+        <Arrive f={f} t={26.55} x={50} y={360} w={380} h={340} z={14} dist={200}><Inst kind="sbp" w={380} /></Arrive>
         {[0, 1, 2].map((i) => <Arrive key={i} f={f} t={T(7, 4) - 0.2 + i * 0.12} x={690} y={330 + i * 150} w={300} h={140} z={14} dist={160}>
           <div style={{ transform: "scale(0.55)", transformOrigin: "left top" }}><Building label={["UBL", "BANK", "BANK"][i]} logo={i === 0 ? "ubl" : undefined} color={i === 0 ? "#fff3b8" : "#e9e1cf"} w={300} /></div>
         </Arrive>)}
@@ -310,7 +323,7 @@ const Carry: React.FC<{ f: number }> = ({ f }) => {
       <Band f={f} t={44.0} color="#23201d" seed={11} />
       <Headline f={f} t={44.1} text="Phir yehi paisa…" size={96} y={195} />
       {/* flow column */}
-      <Arrive f={f} t={44.15} x={70} y={310} w={260} h={230} z={14} dist={150}><Building label="STATE BANK" logo="sbp" color="#d8e8dc" w={260} /></Arrive>
+      <Arrive f={f} t={44.15} x={70} y={310} w={260} h={230} z={14} dist={150}><Inst kind="sbp" w={260} /></Arrive>
       <Arrive f={f} t={44.3} x={70} y={600} w={260} h={230} z={14} dist={150}><Building label="UBL" logo="ubl" color="#fff3b8" w={260} /></Arrive>
       <Arrive f={f} t={tGov - 0.2} x={50} y={890} w={300} h={300} z={14} dist={150}>
         <div style={{ position: "absolute", left: 0, top: 0 }}><Doc title="T-Bill" w={210} h={250} seal={"GOVT\nPAPER"}><Lines n={4} /></Doc></div>
@@ -355,16 +368,16 @@ const Imf: React.FC<{ f: number }> = ({ f }) => {
             <Lines n={3} w={90} />
           </Doc>
         </Arrive>
-        <Arrive f={f} t={tGov - 0.1} x={sbp[0]} y={780} w={280} h={260} z={14} dist={160}><Building label="STATE BANK" logo="sbp" color="#d8e8dc" w={280} /></Arrive>
-        <Arrive f={f} t={tGov} x={gov[0]} y={780} w={290} h={260} z={14} dist={160}><Building label="GOVERNMENT" dome color="#e9e1cf" w={290} /></Arrive>
+        <Arrive f={f} t={tGov - 0.1} x={sbp[0]} y={780} w={280} h={260} z={14} dist={160}><Inst kind="sbp" w={280} /></Arrive>
+        <Arrive f={f} t={tGov} x={gov[0]} y={780} w={290} h={260} z={14} dist={160}><Inst kind="gov" w={290} /></Arrive>
         <Arrow f={f} t={tGov + 0.4} x0={710} y0={880} x1={370} y1={880} bend={0} color={C.ink} w={10} />
         <Label size={26} style={{ position: "absolute", left: 420, top: 820, zIndex: 25, opacity: ent(f, tSeedha).o }}>seedha qarz</Label>
         <CrossOut f={f} t={tNahi} w={170} h={150} style={{ left: 460, top: 810 }} />
       </Out>
       {/* the loop: SBP -> bank -> government */}
       {f >= fr(cut) - 2 && <>
-        <Arrive f={f} t={cut} x={sbp[0]} y={sbp[1]} w={280} h={260} z={14} dist={0}><Building label="STATE BANK" logo="sbp" color="#d8e8dc" w={280} /></Arrive>
-        <Arrive f={f} t={cut} x={gov[0]} y={gov[1]} w={290} h={260} z={14} dist={0}><Building label="GOVERNMENT" dome color="#e9e1cf" w={290} /></Arrive>
+        <Arrive f={f} t={cut} x={sbp[0]} y={sbp[1]} w={280} h={260} z={14} dist={0}><Inst kind="sbp" w={280} /></Arrive>
+        <Arrive f={f} t={cut} x={gov[0]} y={gov[1]} w={290} h={260} z={14} dist={0}><Inst kind="gov" w={290} /></Arrive>
         <Arrive f={f} t={tB1 - 0.2} x={bank[0]} y={bank[1]} w={290} h={260} z={14} dist={200}><Building label="BANK (UBL)" logo="ubl" color="#fff3b8" w={290} /></Arrive>
         <Tag style={{ left: 340, top: 380, zIndex: 26, opacity: ent(f, tGhoom).o }} size={70} rot={-3}>Paisa ghoom kar aata hai</Tag>
         <Arrow f={f} t={tS1} x0={240} y0={910} x1={410} y1={1050} bend={-40} color={C.green} w={10} />
@@ -404,19 +417,21 @@ const Result: React.FC<{ f: number }> = ({ f }) => {
         <Stamp f={f} t={tCarry} text="CARRY TRADE" size={84} rot={-8} color={C.red} style={{ left: 440, top: 330, zIndex: 32 }} />
       </Out>
       {f >= fr(cut) - 2 && <>
-        <Arrive f={f} t={cut} x={90} y={350} w={900} h={560} rot={-1.5} z={18} dist={300}>
+        <Arrive f={f} t={cut} x={90} y={350} w={900} h={440} rot={-1.5} z={18} dist={300}>
           <div style={{ position: "absolute", inset: 0, background: "#1f2328", boxShadow: shadow, borderRadius: 8 }}>
             <div style={{ position: "absolute", left: 34, top: 60 }}><Img src={staticFile(LOGO.raftar)} style={{ width: 170, height: 170 }} /></div>
-            <div style={{ position: "absolute", left: 44, top: 260, opacity: 0.85 }}><Mic /></div>
+            <div style={{ position: "absolute", left: 770, top: 230, opacity: 0.8, transform: "scale(0.7)", transformOrigin: "left top" }}><Mic /></div>
             <div style={{ position: "absolute", left: 230, top: 50, right: 40, fontFamily: FONT.serif, color: "#f4efe6", fontSize: 44, lineHeight: 1.35, fontStyle: "italic" }}>
               “…bank <span style={{ color: C.yellow, fontStyle: "normal", fontWeight: 700 }}>hedge fund</span> ki tarah chal raha hai.”
             </div>
             <div style={{ position: "absolute", left: 230, bottom: 50, fontFamily: FONT.body, fontWeight: 800, fontSize: 26, color: "#b9b2a5", letterSpacing: 2 }}>— RAFTAR PODCAST · guest's view</div>
           </div>
         </Arrive>
-        {/* a hedge-fund-style price line behind */}
-        <svg style={{ position: "absolute", left: 60, top: 940, width: 960, height: 250, zIndex: 16, overflow: "visible" }}>
-          <polyline points={Array.from({ length: 24 }, (_, i) => `${i * 41},${180 - i * 5 - Math.sin(i * 1.7) * 38}`).join(" ")} fill="none" stroke={C.green} strokeWidth={8} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - lin(f, fr(tHedge), fr(tHedge) + 30)} strokeLinejoin="round" />
+        <Arrive f={f} t={tHedge - 0.5} x={480} y={770} w={500} h={430} rot={2} z={19} dist={260}>
+          <Img src={staticFile(PH.trader)} style={{ width: 500, filter: `drop-shadow(0 18px 16px ${C.shadow})` }} />
+        </Arrive>
+        <svg style={{ position: "absolute", left: 60, top: 940, width: 480, height: 250, zIndex: 16, overflow: "visible", opacity: 0.9 }}>
+          <polyline points={Array.from({ length: 12 }, (_, i) => `${i * 38},${180 - i * 5 - Math.sin(i * 1.7) * 38}`).join(" ")} fill="none" stroke={C.green} strokeWidth={8} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - lin(f, fr(tHedge), fr(tHedge) + 30)} strokeLinejoin="round" />
         </svg>
         <div style={{ position: "absolute", left: 0, right: 0, top: 200, textAlign: "right", paddingRight: 60, zIndex: 27 }}>{f >= fr(tHedge) && <Highlight f={f} t={tHedge} size={110}>Hedge fund?</Highlight>}</div>
       </>}
@@ -442,7 +457,7 @@ const Risk: React.FC<{ f: number }> = ({ f }) => {
         <Arrive f={f} t={T(30, 0)} x={90} y={370} w={480} h={480} z={14} dist={200}><Pie k={1} size={460} /></Arrive>
         {f >= fr(tAadha) && <Tag style={{ left: 170, top: 560, zIndex: 20 }} size={64}>UBL ≈ ½</Tag>}
         <HandCircle f={f} t={tConc} cx={330} cy={610} rx={270} ry={260} color={C.red} w={12} />
-        <Arrive f={f} t={tSbp - 0.1} x={640} y={420} w={340} h={310} z={14} dist={180}><Building label="STATE BANK" logo="sbp" color="#d8e8dc" w={340} /></Arrive>
+        <Arrive f={f} t={tSbp - 0.1} x={640} y={420} w={340} h={310} z={14} dist={180}><Inst kind="sbp" w={340} /></Arrive>
         <Tag style={{ left: 120, top: 950, zIndex: 22, opacity: ent(f, tConc).o }} size={70} bg="#fbf7ee" rot={-2}>Itna concentration</Tag>
         <Stamp f={f} t={tAllow} text="ALLOW KYUN?" size={84} rot={-8} color={C.red} style={{ left: 520, top: 1060, zIndex: 30 }} />
       </Out>
@@ -459,13 +474,12 @@ const Risk: React.FC<{ f: number }> = ({ f }) => {
       {f >= fr(c2) - 2 && <>
         <div style={{ position: "absolute", left: 0, right: 0, top: 190, textAlign: "center", zIndex: 26 }}>{f >= fr(tBara - 0.2) && <Highlight f={f} t={tBara - 0.2} size={104}>Sab se bara sawal</Highlight>}</div>
         <Arrive f={f} t={T(35, 1) - 0.2} x={60} y={380} w={300} h={270} z={14} dist={180}><Building label="BANK (UBL)" logo="ubl" color="#fff3b8" w={300} /></Arrive>
-        <Arrive f={f} t={tGov - 0.1} x={700} y={380} w={300} h={270} z={14} dist={180}><Building label="GOVERNMENT" dome w={300} /></Arrive>
+        <Arrive f={f} t={tGov - 0.1} x={700} y={380} w={300} h={270} z={14} dist={180}><Inst kind="gov" w={300} /></Arrive>
         <Flow f={f} t0={tQarz - 0.3} t1={tQarz + 1.6} p0={[300, 520]} c={[540, 380]} p1={[780, 520]} n={6} w={80} />
-        <Arrive f={f} t={tBiz - 0.2} x={300} y={740} w={480} h={460} z={16} dist={220}>
-          <div style={{ position: "absolute", left: 0, top: 30, width: 260, height: 220 }}><Shop /></div>
-          <div style={{ position: "absolute", left: 270, top: 0 }}><Person col={C.blue} s={1.25} sad /></div>
+        <Arrive f={f} t={tBiz - 0.2} x={250} y={700} w={430} h={500} z={16} dist={220}>
+          <Img src={staticFile(PH.shopkeeper)} style={{ width: 430, filter: `drop-shadow(0 18px 16px ${C.shadow})` }} />
         </Arrive>
-        <Label size={30} style={{ position: "absolute", left: 300, top: 1020, zIndex: 20, opacity: ent(f, tBiz).o }}>aap ka business</Label>
+        <Tag style={{ left: 60, top: 760, zIndex: 20, opacity: ent(f, tBiz).o }} size={44} bg="#fbf7ee" rot={-4}>AAP KA BUSINESS</Tag>
         {f >= fr(tKaun) - 2 && <div style={{ position: "absolute", left: 720, top: 700, zIndex: 30, fontFamily: FONT.head, fontSize: 112, color: C.red, transform: `rotate(-6deg) scale(${interpolate(spring({ frame: f - fr(tKaun), fps: FPS, config: { damping: 10, stiffness: 200, mass: 0.6 } }), [0, 1], [1.8, 1])})`, lineHeight: 0.9, textAlign: "center" }}>KAUN<br />DEGA?</div>}
       </>}
     </>
