@@ -572,3 +572,39 @@ export const UblReel: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+// ===== thumbnails (stills): v = "yt" 1280x720, "reel" 1080x1920 cover =====
+export const UblThumb: React.FC<{ v?: "yt" | "reel" }> = ({ v = "yt" }) => {
+  useFonts();
+  const head = (size: number) => (
+    <div style={{ fontFamily: FONT.head, fontSize: size, lineHeight: 0.9, color: C.ink }}>
+      <span style={{ background: `linear-gradient(transparent 10%, ${C.yellow} 10%, ${C.yellow} 90%, transparent 90%)`, padding: "0 12px" }}>BANK</span>{" "}<span style={{ fontSize: size * 0.55 }}>YA</span><br />
+      <span style={{ background: C.red, color: "#fff", padding: "0 16px", display: "inline-block", transform: "rotate(-2deg)", marginTop: size * 0.06 }}>HEDGE FUND?</span>
+    </div>
+  );
+  if (v === "yt") return (
+    <AbsoluteFill style={{ overflow: "hidden" }}>
+      <Paper />
+      <div style={{ position: "absolute", left: 40, top: 36 }}><Sticker src={LOGO.ublFull} w={250} pad={12} rot={-3} /></div>
+      <div style={{ position: "absolute", left: 40, top: 230 }}>{head(170)}</div>
+      <div style={{ position: "absolute", left: 46, top: 600, fontFamily: FONT.body, fontWeight: 800, fontSize: 36, color: "#fbf7ee", background: C.ink, padding: "6px 18px", transform: "rotate(-1deg)" }}>Rs 6.6 TRILLION · STATE BANK SE</div>
+      <Img src={staticFile(PH.sbp)} style={{ position: "absolute", left: 820, top: 70, width: 440, filter: `drop-shadow(0 20px 18px ${C.shadow})` }} />
+      <div style={{ position: "absolute", left: 1090, top: 40, width: 160, height: 160, borderRadius: "50%", background: "#fff", boxShadow: shadow, transform: "rotate(-8deg)" }}><Img src={staticFile(LOGO.sbp)} style={{ width: 160, height: 160 }} /></div>
+      <Img src={staticFile(PH.rupees)} style={{ position: "absolute", left: 760, top: 430, width: 380, transform: "rotate(-8deg)", filter: `drop-shadow(0 16px 14px ${C.shadow})` }} />
+      <div style={{ position: "absolute", left: 700, top: 560, fontFamily: FONT.head, fontSize: 64, color: C.red, border: `5px solid ${C.red}`, padding: "0 16px", transform: "rotate(-9deg)", background: "rgba(244,239,230,0.85)", whiteSpace: "nowrap", letterSpacing: 2 }}>CARRY TRADE</div>
+      <Grain f={0} />
+    </AbsoluteFill>
+  );
+  return (
+    <AbsoluteFill style={{ overflow: "hidden" }}>
+      <Paper />
+      <div style={{ position: "absolute", left: 0, right: 0, top: 200, textAlign: "center" }}><Sticker src={LOGO.ublFull} w={340} pad={16} rot={-3} /></div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 470, textAlign: "center" }}>{head(200)}</div>
+      <Img src={staticFile(PH.sbp)} style={{ position: "absolute", left: 120, top: 900, width: 520, filter: `drop-shadow(0 22px 20px ${C.shadow})` }} />
+      <div style={{ position: "absolute", left: 520, top: 860, width: 190, height: 190, borderRadius: "50%", background: "#fff", boxShadow: shadow, transform: "rotate(-8deg)" }}><Img src={staticFile(LOGO.sbp)} style={{ width: 190, height: 190 }} /></div>
+      <Img src={staticFile(PH.rupees)} style={{ position: "absolute", left: 560, top: 1140, width: 420, transform: "rotate(-8deg)", filter: `drop-shadow(0 16px 14px ${C.shadow})` }} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1420, textAlign: "center" }}><span style={{ fontFamily: FONT.body, fontWeight: 800, fontSize: 48, color: "#fbf7ee", background: C.ink, padding: "8px 24px", display: "inline-block", transform: "rotate(-1deg)" }}>Rs 6.6 TRILLION · STATE BANK SE</span></div>
+      <Grain f={0} />
+    </AbsoluteFill>
+  );
+};
