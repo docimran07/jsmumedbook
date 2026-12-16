@@ -9,3 +9,6 @@ shutdown/voice/*.wav
 shutdown/audio/*.wav
 shutdown/voice/*.mp3
 __pycache__/
+ubl/voice/*.wav
+ubl/voice/*.mp3
+ubl/audio/*.wav
