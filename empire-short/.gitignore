@@ -12,3 +12,6 @@ __pycache__/
 ubl/voice/*.wav
 ubl/voice/*.mp3
 ubl/audio/*.wav
+met/voice/*.wav
+met/voice/*.mp3
+met/audio/*.wav

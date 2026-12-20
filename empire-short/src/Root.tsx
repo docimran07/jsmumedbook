@@ -1,4 +1,5 @@
 import React from "react";
+import { MetReel, MET_FRAMES } from "./videos/met/Met";
 import { UblReel, UblThumb, UBL_FRAMES } from "./videos/ubl/Ubl";
 import { ShutdownReel, ShutdownThumb, SHUTDOWN_FRAMES } from "./videos/shutdown/Shutdown";
 import { KhokhliReel, KHOKHLI_FRAMES } from "./videos/khokhli/Khokhli";
@@ -16,6 +17,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="CharnleyReel" component={CharnleyReel} durationInFrames={CHARNLEY_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="BoneLab" component={BoneLab} durationInFrames={BONELAB_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="KhokhliReel" component={KhokhliReel} durationInFrames={KHOKHLI_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="MetReel" component={MetReel} durationInFrames={MET_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="UblReel" component={UblReel} durationInFrames={UBL_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="UblThumbYT" component={UblThumb} defaultProps={{ v: "yt" as const }} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="UblThumbReel" component={UblThumb} defaultProps={{ v: "reel" as const }} durationInFrames={1} fps={30} width={1080} height={1920} />
